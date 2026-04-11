@@ -104,7 +104,7 @@
                                 <div class="widget">
                                     <h4>Moneda</h4>
                                     <p>${destino.moneda}</p>
-                                    <small>(Divisas en camino...)</small>
+                                    <small id="divisa-${destino.id}">Cargando...</small>
                                 </div>
                             </div>
                         </div>
@@ -147,6 +147,27 @@
                 elemento.innerText = horaExacta;
             }
         }
+// Función para consultar el tipo de cambio en tiempo real
+async function obtenerTipoCambio(monedaDestino, idElemento) {
+    const elemento = document.getElementById(`divisa-${idElemento}`);
+    
+    try {
+        // Consultamos una API pública y gratuita de divisas (Base: moneda del destino)
+        const respuesta = await fetch(`https://open.er-api.com/v6/latest/${monedaDestino}`);
+        const datos = await respuesta.json();
+        
+        if (datos && datos.rates && datos.rates.CLP) {
+            // Obtenemos el valor y lo redondeamos a 2 decimales
+            const valorCLP = datos.rates.CLP.toFixed(2);
+            elemento.innerText = `1 ${monedaDestino} = $${valorCLP} CLP`;
+        } else {
+            elemento.innerText = "Dato no disponible";
+        }
+    } catch (error) {
+        console.error("Error obteniendo divisa:", error);
+        elemento.innerText = "Error de red";
+    }
+}
 
         // Iniciar la carga al abrir la página
         cargarDestinos();
