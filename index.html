@@ -11,8 +11,12 @@
         header { text-align: center; padding: 40px 20px; }
         h1 { color: var(--accent); margin-bottom: 5px; }
         
+        /* CONTADOR REGRESIVO */
+        .countdown-container { color: #aaa; font-size: 1.2em; margin-top: 10px; font-weight: bold; letter-spacing: 2px; }
+        
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; padding: 20px; max-width: 1200px; margin: 0 auto; }
         
+        /* DISEÑO DE TARJETA */
         .card { background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 15px; min-height: 220px; cursor: pointer; position: relative; overflow: hidden; transition: transform 0.2s, border-color 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
         .card:hover { transform: translateY(-5px); border-color: var(--accent); }
         
@@ -21,6 +25,7 @@
         .card-cover p { color: #aaa; margin: 5px 0 15px 0; font-size: 1.1em; }
         .cover-dates { color: #888; font-size: 0.9em; line-height: 1.5; background: rgba(255, 255, 255, 0.03); padding: 10px; border-radius: 8px; width: 80%; }
 
+        /* ESTADO EXPANDIDO */
         .card.expanded { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 1000; display: flex; flex-direction: column; background-color: var(--bg-color); border: none; border-radius: 0; }
         .close-btn { position: absolute; top: 20px; right: 30px; background: rgba(255,255,255,0.1); color: white; border: 1px solid #444; font-size: 24px; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; z-index: 1001; display: none; }
         .card.expanded .close-btn { display: block; }
@@ -30,22 +35,27 @@
         .card.expanded .slides-container { display: flex; }
         .slide { min-width: 100vw; height: 100vh; scroll-snap-align: start; padding: 60px 10%; box-sizing: border-box; overflow-y: auto; display: flex; flex-direction: column; }
         
-        /* Nuevo estilo para la introducción */
+        /* TEXTOS E INTRODUCCIÓN */
         .city-intro { font-size: 1.1em; line-height: 1.6; color: #ddd; margin-bottom: 20px; background: rgba(212, 175, 55, 0.05); padding: 20px; border-left: 4px solid var(--accent); border-radius: 0 10px 10px 0; }
-        
-        /* Nuevo estilo para curiosidades */
         .curiosity-box { font-size: 1.3em; line-height: 1.6; color: #fff; text-align: center; margin: auto 0; font-style: italic; }
         .curiosity-box::before { content: "💡"; display: block; font-size: 2em; margin-bottom: 10px; font-style: normal; }
 
+        /* LISTA DE ESTADÍAS */
         .stay-list { margin: 20px 0; background: #1a1a1a; padding: 15px; border-radius: 10px; border: 1px solid #333; }
         .stay-item { border-bottom: 1px solid #333; padding: 10px 0; display: flex; justify-content: space-between; align-items: center;}
         .stay-item:last-child { border: none; }
 
+        /* DASHBOARD WIDGETS */
         .live-dashboard { display: flex; gap: 15px; margin-top: 20px; flex-wrap: wrap; }
         .widget { background: #1a1a1a; border: 1px solid #333; padding: 15px; border-radius: 10px; flex: 1; text-align: center; min-width: 120px; }
         .widget h4 { color: var(--accent); margin-top: 0; margin-bottom: 5px; }
         .widget p { margin: 0; font-size: 1.2em; font-weight: bold; }
         
+        /* GALERÍA DE FOTOS */
+        .gallery-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-top: 20px; }
+        .gallery-img { width: 100%; height: 280px; object-fit: cover; border-radius: 10px; border: 1px solid #333; box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
+
+        /* MAPA Y OTROS */
         .map-container { width: 100%; height: 400px; border-radius: 15px; margin-top: 20px; z-index: 1; border: 1px solid #333; }
         .swipe-hint { position: absolute; bottom: 30px; right: 50px; color: #666; font-weight: bold; animation: pulse 2s infinite; display: none; }
         .card.expanded .swipe-hint { display: block; }
@@ -55,6 +65,9 @@
 <body>
     <header>
         <h1>Mi Itinerario Europa 26/27</h1>
+        <div class="countdown-container">
+            ⏳ Faltan: <span id="countdown">Calculando...</span>
+        </div>
     </header>
 
     <div class="grid" id="grid-destinos"></div>
@@ -64,16 +77,18 @@
     <script>
         let maps = {}; 
 
+        // --- CARGA DE DATOS ---
         async function cargarDestinos() {
             try {
                 const respuesta = await fetch('datos.json');
                 const destinos = await respuesta.json();
                 generarTarjetas(destinos);
             } catch (error) {
-                console.error("Error:", error);
+                console.error("Error al cargar JSON:", error);
             }
         }
 
+        // --- GENERADOR DE INTERFAZ ---
         function generarTarjetas(destinos) {
             const contenedor = document.getElementById('grid-destinos');
             
@@ -106,9 +121,9 @@
                             <div class="stay-list">${estadiaHTML}</div>
                             
                             <div class="live-dashboard">
-                                <div class="widget"><h4>Hora</h4><p id="time-${destino.id}">--</p></div>
-                                <div class="widget"><h4>Clima</h4><p id="clima-${destino.id}">--</p></div>
-                                <div class="widget"><h4>Cambio</h4><p id="divisa-${destino.id}">--</p></div>
+                                <div class="widget"><h4>Hora Local</h4><p id="time-${destino.id}">--</p></div>
+                                <div class="widget"><h4>Clima Actual</h4><p id="clima-${destino.id}">--</p></div>
+                                <div class="widget"><h4>Moneda</h4><p id="divisa-${destino.id}">--</p></div>
                             </div>
                         </div>
 
@@ -118,7 +133,14 @@
                         </div>
 
                         <div class="slide">
-                            <h3>Mapa Interactivo</h3>
+                            <h3>Inspiración Visual</h3>
+                            <div class="gallery-container" id="gallery-${destino.id}">
+                                <p style="text-align:center; color:#666; width:100%;">Cargando fotografías...</p>
+                            </div>
+                        </div>
+
+                        <div class="slide">
+                            <h3>Ubicación</h3>
                             <div id="map-${destino.id}" class="map-container"></div>
                         </div>
                     </div>
@@ -129,24 +151,33 @@
 
         let intervaloReloj;
 
+        // --- CONTROL DE APERTURA DE TARJETA ---
         function expandCard(card, destino) {
             if (card.classList.contains('expanded')) return;
             card.classList.add('expanded');
             document.body.style.overflow = 'hidden';
 
+            // 1. Reloj
             actualizarHoraLocal(destino.id, destino.timezone);
             intervaloReloj = setInterval(() => actualizarHoraLocal(destino.id, destino.timezone), 1000);
+            
+            // 2. Clima y Divisa
             obtenerClima(destino.ciudad, destino.id);
             obtenerTipoCambio(destino.moneda, destino.id);
             
-            // MAGIA: Elegir curiosidad al azar
+            // 3. Curiosidad Aleatoria
             if(destino.curiosidades && destino.curiosidades.length > 0) {
                 const curiosidadAleatoria = destino.curiosidades[Math.floor(Math.random() * destino.curiosidades.length)];
                 document.getElementById(`curiosidad-${destino.id}`).innerText = `"${curiosidadAleatoria}"`;
-            } else {
-                document.getElementById(`curiosidad-${destino.id}`).innerText = "No hay curiosidades registradas aún.";
             }
 
+            // 4. Galería Unsplash
+            const elementoGaleria = document.getElementById(`gallery-${destino.id}`);
+            if(elementoGaleria.innerText.includes("Cargando")) {
+                obtenerFotos(destino.ciudad, destino.id);
+            }
+
+            // 5. Inicializar Mapa (con retraso para evitar bug visual en móviles)
             setTimeout(() => {
                 const mapId = `map-${destino.id}`;
                 if (!maps[mapId]) {
@@ -169,6 +200,27 @@
             card.querySelector('.slides-container').scrollLeft = 0;
         }
 
+        // --- FUNCIONES Y APIs (MAGIA PURA) ---
+
+        // A. Contador Regresivo
+        function iniciarContador() {
+            const fechaViaje = new Date('December 18, 2026 00:00:00').getTime();
+            setInterval(function() {
+                const ahora = new Date().getTime();
+                const distancia = fechaViaje - ahora;
+                
+                const dias = Math.floor(distancia / (1000 * 60 * 60 * 24));
+                const horas = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutos = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
+                const segundos = Math.floor((distancia % (1000 * 60)) / 1000);
+                
+                const el = document.getElementById("countdown");
+                if (distancia < 0) { el.innerHTML = "¡BUEN VIAJE!"; el.style.color = "var(--accent)"; }
+                else { el.innerHTML = `${dias}d ${horas}h ${minutos}m ${segundos}s`; }
+            }, 1000);
+        }
+
+        // B. Clima
         async function obtenerClima(ciudad, id) {
             const apiKey = "ea94bc98ee482fed33c2d311bccabff0";
             try {
@@ -179,6 +231,7 @@
             } catch(e) { document.getElementById(`clima-${id}`).innerText = "No disponible"; }
         }
 
+        // C. Divisas
         async function obtenerTipoCambio(moneda, id) {
             try {
                 const res = await fetch(`https://open.er-api.com/v6/latest/${moneda}`);
@@ -188,11 +241,39 @@
             } catch(e) { document.getElementById(`divisa-${id}`).innerText = "No disp."; }
         }
 
+        // D. Reloj Local
         function actualizarHoraLocal(id, tz) {
             const el = document.getElementById(`time-${id}`);
             if(el) el.innerText = new Intl.DateTimeFormat('es-CL', { timeZone: tz, hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(new Date());
         }
 
+        // E. Galería Unsplash
+        async function obtenerFotos(ciudad, idElemento) {
+            const contenedor = document.getElementById(`gallery-${idElemento}`);
+            // Clave pública para desarrolladores
+            const clientId = "A-2nZk3wS9B9tE99r8r2X5t_G0e4M_eHl-3wYlQ2Q8w"; 
+            
+            try {
+                // Buscamos fotos de "Ciudad + Turism" para evitar fotos abstractas
+                const respuesta = await fetch(`https://api.unsplash.com/search/photos?query=${encodeURIComponent(ciudad + ' landmark')}&orientation=landscape&per_page=3&client_id=${clientId}`);
+                const datos = await respuesta.json();
+
+                if (datos.results && datos.results.length > 0) {
+                    let htmlFotos = '';
+                    datos.results.forEach(foto => {
+                        htmlFotos += `<img src="${foto.urls.regular}" alt="Vista de ${ciudad}" class="gallery-img">`;
+                    });
+                    contenedor.innerHTML = htmlFotos;
+                } else {
+                    contenedor.innerHTML = "<p>No se encontraron fotografías.</p>";
+                }
+            } catch (error) {
+                contenedor.innerHTML = "<p>Error al cargar la galería visual.</p>";
+            }
+        }
+
+        // --- INICIO DE LA APLICACIÓN ---
+        iniciarContador();
         cargarDestinos();
     </script>
 </body>
