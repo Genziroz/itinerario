@@ -7,17 +7,198 @@
         "timezone": "Europe/London",
         "lat": 51.5074,
         "lon": -0.1278,
-        "descripcion": "La vibrante capital del Reino Unido. Un paraíso para los fanáticos del fútbol (hogar del Arsenal, Chelsea y Tottenham). Para moverse rápido, no hay nada como la tarjeta Oyster en el Tube (metro). ¡Obligatorio comer un Fish and Chips o disfrutar de una pinta en un pub tradicional de Covent Garden!",
+        "descripcion": "La vibrante capital del Reino Unido. Un paraíso para los fanáticos del fútbol y la historia. Para moverse rápido, la tarjeta Oyster en el Tube (metro) es clave. ¡Obligatorio probar un Fish and Chips o disfrutar de una pinta en un pub tradicional de Covent Garden!",
         "curiosidades": [
-            "El Big Ben no es el nombre de la torre, sino el de la campana gigante de 13 toneladas que está adentro. La torre se llama Elizabeth Tower.",
-            "Hay una regla antigua que prohíbe morir en el Parlamento Británico. Y si te subes a un taxi en Londres, está prohibido gritar '¡Taxiiii!'",
-            "Los conductores de los 'Black Cabs' (taxis negros) deben memorizar más de 25,000 calles y 20,000 monumentos para pasar su examen, llamado 'El Conocimiento'. Tardan hasta 4 años en lograrlo."
+            "El Big Ben no es la torre, sino la campana gigante de 13 toneladas que está adentro. La torre se llama Elizabeth Tower.",
+            "Los conductores de los 'Black Cabs' (taxis negros) deben memorizar más de 25,000 calles y 20,000 monumentos para pasar su examen.",
+            "Hay una regla antigua que prohíbe morir en el Parlamento Británico."
         ],
         "estadias": [
             { "rango": "19 Dic 2026", "hitos": ["Llegada 6:25 am"] },
             { "rango": "22 Dic 2026", "hitos": ["Cumple de Sol"] },
             { "rango": "24 - 27 Dic 2026", "hitos": ["Navidad"] },
             { "rango": "21 - 23 Ene 2027", "hitos": [] }
+        ]
+    },
+    {
+        "id": "aberfan",
+        "ciudad": "Aberfan",
+        "pais": "Gales",
+        "moneda": "GBP",
+        "timezone": "Europe/London",
+        "lat": 51.6934,
+        "lon": -3.3486,
+        "descripcion": "Un pequeño y sosegado pueblo galés marcado por una profunda historia minera. Es un lugar de reflexión y memoria, enclavado en los típicos valles verdes del sur de Gales.",
+        "curiosidades": [
+            "El pueblo es mundialmente conocido por el trágico desastre de 1966, evento que fue retratado emotivamente en la serie 'The Crown'.",
+            "La Reina Isabel II visitó Aberfan poco después del suceso, y siempre consideró su retraso en ir como el mayor arrepentimiento de su reinado.",
+            "Hoy en día, el sitio del desastre es un hermoso jardín conmemorativo que celebra la resiliencia de la comunidad galesa."
+        ],
+        "estadias": [
+            { "rango": "20 Dic 2026", "hitos": [] }
+        ]
+    },
+    {
+        "id": "cardiff",
+        "ciudad": "Cardiff",
+        "pais": "Gales",
+        "moneda": "GBP",
+        "timezone": "Europe/London",
+        "lat": 51.4816,
+        "lon": -3.1791,
+        "descripcion": "La capital de Gales es la mezcla perfecta entre castillos medievales y modernidad costera. Su bahía es espectacular para pasear. No se pueden ir sin probar los tradicionales 'Welsh Cakes' (pasteles galeses a la plancha).",
+        "curiosidades": [
+            "Cardiff tiene más castillos por kilómetro cuadrado que cualquier otra ciudad en Europa.",
+            "Es la base de filmación principal de la legendaria serie de ciencia ficción 'Doctor Who'.",
+            "El galés es un idioma oficial aquí, y verás todas las señales de tráfico primero en galés y luego en inglés."
+        ],
+        "estadias": [
+            { "rango": "21 Dic 2026", "hitos": [] }
+        ]
+    },
+    {
+        "id": "oxford",
+        "ciudad": "Oxford",
+        "pais": "Inglaterra",
+        "moneda": "GBP",
+        "timezone": "Europe/London",
+        "lat": 51.7520,
+        "lon": -1.2577,
+        "descripcion": "La 'Ciudad de las Agujas Soñadoras'. Sede de la universidad de habla inglesa más antigua del mundo. Es una ciudad para caminar, perderse entre sus colegios medievales y respirar la misma atmósfera literaria que inspiró a gigantes de la fantasía.",
+        "curiosidades": [
+            "J.R.R. Tolkien (El Señor de los Anillos) y C.S. Lewis (Narnia) solían reunirse a discutir sus libros en el pub local 'The Eagle and Child'.",
+            "El Gran Comedor del Christ Church College inspiró el comedor de Hogwarts en las películas de Harry Potter.",
+            "La Universidad de Oxford es tan antigua que ya existía antes de que se fundara el Imperio Azteca."
+        ],
+        "estadias": [
+            { "rango": "23 Dic 2026", "hitos": ["Ruta de Tolkien"] }
+        ]
+    },
+    {
+        "id": "edinburgh",
+        "ciudad": "Edimburgo",
+        "pais": "Escocia",
+        "moneda": "GBP",
+        "timezone": "Europe/London",
+        "lat": 55.9533,
+        "lon": -3.1883,
+        "descripcion": "Una ciudad de dos caras: el misterioso casco antiguo (Old Town) y la elegante Ciudad Nueva georgiana. Famosa por sus callejones oscuros (closes) y su imponente castillo sobre un volcán extinto. Perfecto para probar un buen Whisky escocés.",
+        "curiosidades": [
+            "El reloj del hotel Balmoral siempre está adelantado 3 minutos para que la gente no pierda su tren, excepto el 31 de diciembre para el Hogmanay.",
+            "Edimburgo tiene una red de bóvedas subterráneas ocultas que alguna vez fueron el hogar de contrabandistas e historias de fantasmas.",
+            "Aquí se originó la tradición de Año Nuevo más intensa de Europa: el Hogmanay, con su procesión de antorchas vikingas."
+        ],
+        "estadias": [
+            { "rango": "28 Dic 2026 - 2 Ene 2027", "hitos": ["Torchlight", "Hogmanay"] }
+        ]
+    },
+    {
+        "id": "rome",
+        "ciudad": "Roma",
+        "pais": "Italia",
+        "moneda": "EUR",
+        "timezone": "Europe/Rome",
+        "lat": 41.9028,
+        "lon": 12.4964,
+        "descripcion": "La 'Ciudad Eterna' es un museo al aire libre. La cuna del imperio más famoso de la historia. Moverse en metro es fácil, aunque caminar es mejor para sorprenderse con las fuentes y ruinas. Obligatorio comer pasta Carbonara y un buen Gelato.",
+        "curiosidades": [
+            "Los romanos antiguos tenían una diosa del alcantarillado, un dios del baño y un dios del inodoro (Crepitus).",
+            "La Fontana di Trevi recauda unos 3.000 euros diarios en monedas lanzadas por turistas, dinero que se dona a la caridad (Cáritas).",
+            "El Coliseo tenía un toldo retráctil gigante operado por marineros para proteger al público del sol."
+        ],
+        "estadias": [
+            { "rango": "3 Ene 2027", "hitos": [] },
+            { "rango": "5 - 6 Ene 2027", "hitos": ["Cumple de Lia"] }
+        ]
+    },
+    {
+        "id": "vatican-city",
+        "ciudad": "Ciudad del Vaticano",
+        "pais": "Vaticano",
+        "moneda": "EUR",
+        "timezone": "Europe/Vatican",
+        "lat": 41.9029,
+        "lon": 12.4534,
+        "descripcion": "El corazón de la Iglesia Católica y un tesoro absoluto de arte renacentista, encajado justo en medio de Roma. Hogar de la Basílica de San Pedro y los impresionantes Museos Vaticanos.",
+        "curiosidades": [
+            "Es el país más pequeño del mundo, tanto en tamaño (0.44 km2) como en población (menos de 1000 habitantes).",
+            "Tienen el único cajero automático del mundo con instrucciones disponibles en latín.",
+            "Su ejército, la Guardia Suiza, utiliza uniformes coloridos diseñados en el renacimiento, pero portan armas modernas de última generación."
+        ],
+        "estadias": [
+            { "rango": "4 Ene 2027", "hitos": [] }
+        ]
+    },
+    {
+        "id": "dublin",
+        "ciudad": "Dublín",
+        "pais": "Irlanda",
+        "moneda": "EUR",
+        "timezone": "Europe/Dublin",
+        "lat": 53.3498,
+        "lon": -6.2603,
+        "descripcion": "La alegre y amistosa capital irlandesa. Famosa por su música en vivo en la zona de Temple Bar y su vasta herencia literaria. Probar una cerveza Guinness de barril aquí no es una opción, es un rito de iniciación.",
+        "curiosidades": [
+            "La fábrica de Guinness tiene un contrato de arrendamiento por 9.000 años, firmado por Arthur Guinness en 1759, a 45 libras al año.",
+            "El parque Phoenix de Dublín es el parque urbano cerrado más grande de Europa, hogar de cientos de ciervos salvajes.",
+            "El símbolo de Irlanda no es el trébol de cuatro hojas, sino el arpa celta."
+        ],
+        "estadias": [
+            { "rango": "7 - 9 Ene 2027", "hitos": ["Guinness", "Lia Vuelve a Chile (9 Ene)"] }
+        ]
+    },
+    {
+        "id": "galway",
+        "ciudad": "Galway",
+        "pais": "Irlanda",
+        "moneda": "EUR",
+        "timezone": "Europe/Dublin",
+        "lat": 53.2707,
+        "lon": -9.0568,
+        "descripcion": "La ciudad más bohemia de la costa oeste de Irlanda. Calles empedradas, música folclórica en cada esquina y el mejor marisco de la isla. Punto de partida perfecto para visitar los Acantilados de Moher.",
+        "curiosidades": [
+            "Aquí nació el famoso 'Anillo de Claddagh', un símbolo irlandés tradicional de amor, lealtad y amistad.",
+            "Cristóbal Colón visitó Galway en 1477 antes de su viaje a América para estudiar las mareas.",
+            "Es tan reconocida por sus artistas callejeros (buskers) que Ed Sheeran, antes de ser famoso, solía tocar en estas calles (y tiene una canción sobre la ciudad)."
+        ],
+        "estadias": [
+            { "rango": "10 - 11 Ene 2027", "hitos": ["Cliff de Moher (11 Ene)"] }
+        ]
+    },
+    {
+        "id": "derry",
+        "ciudad": "Derry",
+        "pais": "Irlanda del Norte",
+        "moneda": "GBP",
+        "timezone": "Europe/London",
+        "lat": 54.9966,
+        "lon": -7.3086,
+        "descripcion": "Oficialmente 'Londonderry', es la única ciudad completamente amurallada que queda en toda Irlanda. Rica en historia contemporánea, famosa por su resiliencia durante 'Los Problemas' y ahora mundialmente conocida por la serie Derry Girls.",
+        "curiosidades": [
+            "Sus murallas del siglo XVII nunca fueron penetradas, por lo que recibe el apodo de 'La Ciudad Doncella'.",
+            "Es considerada la capital de Halloween en Europa, organizando un festival de cuatro días aclamado internacionalmente.",
+            "El nombre de la ciudad sigue siendo objeto de disputa: los unionistas la llaman Londonderry, y los nacionalistas simplemente Derry."
+        ],
+        "estadias": [
+            { "rango": "12 Ene 2027", "hitos": ["Giant's Causeway"] }
+        ]
+    },
+    {
+        "id": "belfast",
+        "ciudad": "Belfast",
+        "pais": "Irlanda del Norte",
+        "moneda": "GBP",
+        "timezone": "Europe/London",
+        "lat": 54.5973,
+        "lon": -5.9301,
+        "descripcion": "Una capital vibrante que ha renacido de su complejo pasado político. Hoy es famosa por su enorme astillero histórico y por su espectacular ruta de pubs victorianos. Los taxis negros ofrecen excelentes tours históricos de sus murales.",
+        "curiosidades": [
+            "El RMS Titanic fue construido aquí. Como dicen los locales: 'Estaba bien cuando se fue de Belfast'.",
+            "El jardín botánico alberga la Palm House, una de las primeras construcciones de hierro fundido curvado y cristal del mundo.",
+            "John Boyd Dunlop inventó aquí el neumático inflable moderno mientras intentaba hacer más suave el triciclo de su hijo."
+        ],
+        "estadias": [
+            { "rango": "13 Ene 2027", "hitos": [] }
         ]
     },
     {
@@ -28,14 +209,375 @@
         "timezone": "Europe/Isle_of_Man",
         "lat": 54.1490,
         "lon": -4.4818,
-        "descripcion": "La capital de la Isla de Man, famosa mundialmente por el 'Isle of Man TT', la carrera de motociclismo más peligrosa del mundo. Es un territorio autónomo (no pertenece al Reino Unido). Su transporte más icónico son los tranvías tirados por caballos que recorren la bahía desde el siglo XIX.",
+        "descripcion": "La capital de la Isla de Man, un territorio autónomo espectacular entre Gran Bretaña e Irlanda. Su paseo marítimo está lleno de historia, desde castillos hasta tranvías victorianos tirados por caballos.",
         "curiosidades": [
-            "Tienen su propia raza de gatos, los 'Gatos Manx', que nacen completamente sin cola debido a una mutación genética centenaria en la isla.",
-            "A pesar de estar justo en medio del Reino Unido e Irlanda, la Isla de Man tiene su propio gobierno, sus propias leyes y no forma parte de la Unión Europea.",
-            "Tienen su propio idioma celta, el 'Manés', que fue declarado muerto en 1974 cuando murió su último hablante nativo, pero recientemente lo están resucitando en las escuelas."
+            "Tienen su propia raza de gatos, los 'Gatos Manx', que nacen sin cola debido a una mutación genética.",
+            "El 'Isle of Man TT', celebrado aquí, es considerado el evento de motociclismo más peligroso del mundo.",
+            "Su parlamento, el Tynwald, fue fundado por los vikingos en el año 979, siendo el parlamento continuo más antiguo del mundo."
         ],
         "estadias": [
             { "rango": "14 - 15 Ene 2027", "hitos": [] }
+        ]
+    },
+    {
+        "id": "liverpool",
+        "ciudad": "Liverpool",
+        "pais": "Inglaterra",
+        "moneda": "GBP",
+        "timezone": "Europe/London",
+        "lat": 53.4084,
+        "lon": -2.9916,
+        "descripcion": "Una bulliciosa ciudad portuaria impregnada de música y deporte. Sus icónicos muelles históricos (Albert Dock) han sido renovados y ahora albergan museos, bares y restaurantes. ¡El acento local se llama 'Scouse'!",
+        "curiosidades": [
+            "Es la cuna de The Beatles. El pub Cavern Club, donde tocaron sus primeros conciertos, sigue operando.",
+            "Tiene el Récord Guinness como 'La Capital Mundial del Pop', por la cantidad de canciones número 1 de artistas nacidos aquí.",
+            "Sus dos grandes equipos de fútbol (Liverpool FC y Everton) tienen sus estadios separados por menos de 1 kilómetro, cruzando un parque."
+        ],
+        "estadias": [
+            { "rango": "16 - 17 Ene 2027", "hitos": [] }
+        ]
+    },
+    {
+        "id": "manchester",
+        "ciudad": "Manchester",
+        "pais": "Inglaterra",
+        "moneda": "GBP",
+        "timezone": "Europe/London",
+        "lat": 53.4808,
+        "lon": -2.2426,
+        "descripcion": "El motor de la Revolución Industrial que hoy se ha convertido en una metrópolis moderna, alternativa y musical. Tierra de los hermanos Gallagher (Oasis) y hogar de dos de los clubes de fútbol más ricos del planeta.",
+        "curiosidades": [
+            "El símbolo de la ciudad es la 'Abeja Obrera', que representa la ética de trabajo de los mancunianos durante la revolución industrial.",
+            "Aquí se dividió el átomo por primera vez (por Ernest Rutherford en 1917).",
+            "Aquí se construyó la 'Baby', que fue la primera computadora del mundo con programa almacenado en memoria."
+        ],
+        "estadias": [
+            { "rango": "18 - 19 Ene 2027", "hitos": [] }
+        ]
+    },
+    {
+        "id": "bradford",
+        "ciudad": "Bradford",
+        "pais": "Inglaterra",
+        "moneda": "GBP",
+        "timezone": "Europe/London",
+        "lat": 53.7950,
+        "lon": -1.7594,
+        "descripcion": "Antigua capital mundial de la lana, hoy es una ciudad vibrante e intercultural en West Yorkshire. Es el punto perfecto para explorar los salvajes páramos que inspiraron a las hermanas Brontë.",
+        "curiosidades": [
+            "Ha ganado el premio a la 'Capital del Curry de Gran Bretaña' varias veces consecutivas. ¡Comer comida india aquí es obligado!",
+            "Fue la primera Ciudad del Cine de la UNESCO en el mundo, debido a su profunda conexión con la historia de la cinematografía y televisión.",
+            "En el pueblo cercano de Haworth, las hermanas Brontë escribieron clásicos de la literatura como 'Cumbres Borrascosas'."
+        ],
+        "estadias": [
+            { "rango": "20 Ene 2027", "hitos": ["Bronte"] }
+        ]
+    },
+    {
+        "id": "prague",
+        "ciudad": "Praga",
+        "pais": "República Checa",
+        "moneda": "CZK",
+        "timezone": "Europe/Prague",
+        "lat": 50.0755,
+        "lon": 14.4378,
+        "descripcion": "La 'Ciudad de las Cien Torres' parece sacada de un cuento de hadas medieval. Famosa por su Reloj Astronómico, el Puente de Carlos y por tener la cerveza (Pivo) más barata y rica de Europa Central.",
+        "curiosidades": [
+            "El Reloj Astronómico de Praga (1410) es el reloj astronómico en funcionamiento más antiguo del mundo.",
+            "El Castillo de Praga es el castillo antiguo más grande del mundo según el Libro Guinness, del tamaño de 7 campos de fútbol.",
+            "Los checos consumen más cerveza per cápita que cualquier otra nación del mundo."
+        ],
+        "estadias": [
+            { "rango": "24 - 25 Ene 2027", "hitos": [] }
+        ]
+    },
+    {
+        "id": "vienna",
+        "ciudad": "Viena",
+        "pais": "Austria",
+        "moneda": "EUR",
+        "timezone": "Europe/Vienna",
+        "lat": 48.2082,
+        "lon": 16.3738,
+        "descripcion": "La elegante capital de la música clásica y los palacios imperiales. Caminar por Viena es respirar grandeza. Su cultura de cafeterías es patrimonio de la humanidad, ideal para comerse un Schnitzel seguido de una tarta Sacher.",
+        "curiosidades": [
+            "Viena produce su propio vino dentro de los límites de la ciudad, un caso casi único para una capital mundial.",
+            "Alberga el zoológico más antiguo del mundo, el Tiergarten Schönbrunn, fundado en 1752.",
+            "Es la cuna del vals y la ciudad donde Mozart, Beethoven y Sigmund Freud desarrollaron gran parte de su obra."
+        ],
+        "estadias": [
+            { "rango": "26 - 28 Ene 2027", "hitos": [] }
+        ]
+    },
+    {
+        "id": "budapest",
+        "ciudad": "Budapest",
+        "pais": "Hungría",
+        "moneda": "HUF",
+        "timezone": "Europe/Budapest",
+        "lat": 47.4979,
+        "lon": 19.0402,
+        "descripcion": "La 'Perla del Danubio' está dividida en dos: Buda (montañosa y señorial) y Pest (plana y llena de vida). Es famosa mundialmente por sus históricos baños termales y sus únicos 'Ruin Bars' (bares en edificios abandonados).",
+        "curiosidades": [
+            "Bajo la ciudad hay un sistema de cuevas termales masivo, con más de 200 cuevas creadas por las aguas termales.",
+            "El Parlamento Húngaro es tan grande que tiene 691 habitaciones, 20 kilómetros de escaleras y 40 kilos de oro de 23 quilates en su decoración.",
+            "La línea 1 de su metro es el tren subterráneo electrificado más antiguo del continente europeo (1896)."
+        ],
+        "estadias": [
+            { "rango": "29 Ene - 1 Feb 2027", "hitos": [] }
+        ]
+    },
+    {
+        "id": "zagreb",
+        "ciudad": "Zagreb",
+        "pais": "Croacia",
+        "moneda": "EUR",
+        "timezone": "Europe/Zagreb",
+        "lat": 45.8150,
+        "lon": 15.9819,
+        "descripcion": "Una capital encantadora y amigable para los peatones, con un aire centroeuropeo y una cultura de café insuperable. Se divide en la Ciudad Alta (Gornji Grad) y la Ciudad Baja, conectadas por un teleférico.",
+        "curiosidades": [
+            "Posee el funicular de transporte público más corto del mundo; su recorrido dura solo 64 segundos.",
+            "Alberga el peculiar 'Museo de las Relaciones Rotas', que exhibe objetos donados por ex parejas de todo el mundo.",
+            "La corbata fue inventada en Croacia. Los mercenarios croatas en el siglo XVII usaban pañuelos atados al cuello, lo que los franceses adoptaron como 'cravate'."
+        ],
+        "estadias": [
+            { "rango": "2 - 3 Feb 2027", "hitos": [] }
+        ]
+    },
+    {
+        "id": "dubrovnik",
+        "ciudad": "Dubrovnik",
+        "pais": "Croacia",
+        "moneda": "EUR",
+        "timezone": "Europe/Zagreb",
+        "lat": 42.6507,
+        "lon": 18.0944,
+        "descripcion": "La 'Perla del Adriático'. Una impresionante ciudad amurallada junto al mar azul cristalino. Perderse en sus callejones de piedra blanca pulida es viajar en el tiempo.",
+        "curiosidades": [
+            "La ciudad entera fue el escenario de 'Desembarco del Rey' en la serie Juego de Tronos.",
+            "Su antigua farmacia (fundada en 1317) dentro del monasterio franciscano sigue operando hoy en día, siendo una de las más antiguas de Europa.",
+            "La República de Ragusa (antiguo nombre de Dubrovnik) fue el primer estado del mundo en prohibir formalmente la esclavitud, en 1416."
+        ],
+        "estadias": [
+            { "rango": "4 Feb 2027", "hitos": [] }
+        ]
+    },
+    {
+        "id": "sarajevo",
+        "ciudad": "Sarajevo",
+        "pais": "Bosnia y Herzegovina",
+        "moneda": "BAM",
+        "timezone": "Europe/Sarajevo",
+        "lat": 43.8563,
+        "lon": 18.4131,
+        "descripcion": "A menudo llamada 'La Jerusalén de Europa' por su cruce histórico de religiones (mezquitas, iglesias católicas, ortodoxas y sinagogas en la misma cuadra). Es una ciudad de montañas hermosas y un espíritu inquebrantable.",
+        "curiosidades": [
+            "En 1914, el asesinato del archiduque Francisco Fernando ocurrió en el Puente Latino de Sarajevo, detonando la Primera Guerra Mundial.",
+            "Fue la orgullosa sede de los Juegos Olímpicos de Invierno de 1984.",
+            "Sarajevo tuvo la primera red de tranvías de servicio completo (eléctrica) en Europa, operando desde el amanecer hasta el anochecer, antes que Viena."
+        ],
+        "estadias": [
+            { "rango": "5 - 6 Feb 2027", "hitos": [] }
+        ]
+    },
+    {
+        "id": "mostar",
+        "ciudad": "Mostar",
+        "pais": "Bosnia y Herzegovina",
+        "moneda": "BAM",
+        "timezone": "Europe/Sarajevo",
+        "lat": 43.3430,
+        "lon": 17.8079,
+        "descripcion": "Una ciudad de ensueño enclavada en un valle atravesado por el río Neretva. Famosa por su puente de piedra otomano (Stari Most) y sus bazares llenos de artesanías en cobre.",
+        "curiosidades": [
+            "Existe una tradición de más de 400 años donde los jóvenes del pueblo saltan desde el puente (de 24 metros de altura) hacia las frías aguas del río como rito de paso.",
+            "El puente original fue destruido en 1993 durante la guerra, pero fue reconstruido usando las piedras originales rescatadas del fondo del río.",
+            "Su nombre 'Mostar' se deriva de los guardianes del puente ('mostari') en la época otomana."
+        ],
+        "estadias": [
+            { "rango": "7 Feb 2027", "hitos": [] }
+        ]
+    },
+    {
+        "id": "kotor",
+        "ciudad": "Kotor",
+        "pais": "Montenegro",
+        "moneda": "EUR",
+        "timezone": "Europe/Podgorica",
+        "lat": 42.4247,
+        "lon": 18.7712,
+        "descripcion": "Escondida en la bahía más espectacular del Adriático (que parece un fiordo noruego). Su casco antiguo amurallado de estilo veneciano está rodeado de montañas escarpadas oscuras que le dan nombre al país.",
+        "curiosidades": [
+            "Kotor es famosa por su población de gatos callejeros, que son considerados el símbolo de buena suerte de la ciudad; incluso tienen un museo dedicado a ellos.",
+            "Para tener la mejor vista, hay que subir 1.350 escalones por las antiguas fortificaciones hasta el castillo de San Juan.",
+            "Sus calles son tan estrechas y laberínticas intencionalmente para confundir a los invasores, una de ellas es llamada 'Déjame pasar' porque apenas cabe una persona."
+        ],
+        "estadias": [
+            { "rango": "8 - 9 Feb 2027", "hitos": [] }
+        ]
+    },
+    {
+        "id": "podgorica",
+        "ciudad": "Podgorica",
+        "pais": "Montenegro",
+        "moneda": "EUR",
+        "timezone": "Europe/Podgorica",
+        "lat": 42.4411,
+        "lon": 19.2636,
+        "descripcion": "La relajada capital montenegrina. Mezcla ruinas otomanas con bloques de hormigón de la era yugoslava y nuevos puentes modernos. Es el punto de conexión ideal para explorar los cañones y parques nacionales del norte.",
+        "curiosidades": [
+            "Podgorica cambió de nombre a 'Titogrado' entre 1946 y 1992 en honor al líder yugoslavo Josip Broz Tito.",
+            "Está situada en la confluencia de seis ríos, lo que la hace estar rodeada de agua y playas fluviales.",
+            "Es una de las capitales más cálidas de Europa en verano, pudiendo superar los 40°C fácilmente."
+        ],
+        "estadias": [
+            { "rango": "10 Feb 2027", "hitos": [] }
+        ]
+    },
+    {
+        "id": "tirana",
+        "ciudad": "Tirana",
+        "pais": "Albania",
+        "moneda": "ALL",
+        "timezone": "Europe/Tirane",
+        "lat": 41.3275,
+        "lon": 19.8187,
+        "descripcion": "Una capital caótica, colorida y fascinante. Después del colapso del comunismo, el alcalde decidió pintar los viejos y grises bloques soviéticos con colores brillantes para animar a la ciudad. La cultura del café aquí es suprema.",
+        "curiosidades": [
+            "Albania estuvo totalmente aislada del mundo por 40 años bajo un régimen paranoico. Como resultado, Tirana y sus alrededores están salpicados de búnkeres de concreto abandonados.",
+            "La plaza central lleva el nombre del héroe nacional Skanderbeg, quien defendió Albania del Imperio Otomano.",
+            "En Tirana no hay McDonald's; en su lugar tienen una exitosa cadena local de comida rápida llamada 'Kolonat' (con un logo sospechosamente similar)."
+        ],
+        "estadias": [
+            { "rango": "11 - 13 Feb 2027", "hitos": [] }
+        ]
+    },
+    {
+        "id": "skopje",
+        "ciudad": "Skopje",
+        "pais": "Macedonia del Norte",
+        "moneda": "MKD",
+        "timezone": "Europe/Skopje",
+        "lat": 42.0016,
+        "lon": 21.4328,
+        "descripcion": "Posiblemente la capital más curiosa de los Balcanes. Un lado del río es un antiguo bazar otomano, y el otro es una explosión moderna de arquitectura neoclásica y estatuas gigantes tras el proyecto 'Skopje 2014'.",
+        "curiosidades": [
+            "Hay tantas estatuas monumentales en el centro (más de 300 puestas recientemente) que le llaman 'La capital europea de lo kitsch'.",
+            "La Madre Teresa de Calcuta nació en Skopje en 1910; puedes visitar su Casa Memorial en la ciudad.",
+            "Un terremoto masivo en 1963 destruyó el 80% de la ciudad. El reloj de la antigua estación de trenes aún marca la hora exacta del temblor: 5:17 am."
+        ],
+        "estadias": [
+            { "rango": "14 - 15 Feb 2027", "hitos": [] }
+        ]
+    },
+    {
+        "id": "pristina",
+        "ciudad": "Pristina",
+        "pais": "Kosovo",
+        "moneda": "EUR",
+        "timezone": "Europe/Belgrade",
+        "lat": 42.6629,
+        "lon": 21.1655,
+        "descripcion": "La joven y vibrante capital de la república más nueva de Europa (declaró su independencia en 2008). Destila energía juvenil y se dice que sirve el mejor Macchiato del mundo, superando incluso a Italia.",
+        "curiosidades": [
+            "Tienen una enorme estatua del expresidente estadounidense Bill Clinton, y la calle principal lleva su nombre en agradecimiento por su rol en la guerra de 1999.",
+            "El monumento icónico de la ciudad es el cartel tipográfico 'NEWBORN', que se repinta cada año con un tema diferente para celebrar su independencia.",
+            "Su Biblioteca Nacional está catalogada por algunos rankings como 'el edificio más feo del mundo', con una arquitectura brutalista cubierta de cúpulas blancas y redes metálicas."
+        ],
+        "estadias": [
+            { "rango": "16 - 17 Feb 2027", "hitos": [] }
+        ]
+    },
+    {
+        "id": "sofia",
+        "ciudad": "Sofía",
+        "pais": "Bulgaria",
+        "moneda": "BGN",
+        "timezone": "Europe/Sofia",
+        "lat": 42.6977,
+        "lon": 23.3219,
+        "descripcion": "Una de las capitales más antiguas y asequibles de Europa, situada a los pies del imponente Monte Vitosha. La ciudad es una mezcla de cúpulas doradas ortodoxas, minaretes otomanos y estatuas de la era soviética.",
+        "curiosidades": [
+            "Mientras cavaban para construir el metro de Sofía, encontraron las ruinas enteras de la antigua ciudad romana de Serdica; hoy el metro integra estas ruinas en sus pasillos.",
+            "Los búlgaros dicen 'sí' moviendo la cabeza de lado a lado, y 'no' asintiendo hacia arriba y abajo. ¡Cuidado con las confusiones!",
+            "La Catedral de Alejandro Nevski, con sus cúpulas doradas, puede albergar a 10.000 personas en su interior y es la joya de la corona de la ciudad."
+        ],
+        "estadias": [
+            { "rango": "18 - 19 Feb 2027", "hitos": [] }
+        ]
+    },
+    {
+        "id": "athens",
+        "ciudad": "Atenas",
+        "pais": "Grecia",
+        "moneda": "EUR",
+        "timezone": "Europe/Athens",
+        "lat": 37.9838,
+        "lon": 23.7275,
+        "descripcion": "La cuna de la civilización occidental y la democracia. Atenas es ruidosa, caótica y absolutamente mágica. Nada supera comerse un Souvlaki barato mientras miras la Acrópolis iluminada por la noche.",
+        "curiosidades": [
+            "Atenas es la capital más antigua de Europa, habiendo estado habitada continuamente por más de 3.000 años.",
+            "Experimentó un boom de crecimiento tan rápido en los años 60 que casi todos los barrios se construyeron con los mismos bloques de apartamentos blancos llamados 'Polikatoikias'.",
+            "Según la mitología, Atenea y Poseidón compitieron por ser el patrón de la ciudad; Atenea ganó regalando el primer árbol de olivo a los ciudadanos."
+        ],
+        "estadias": [
+            { "rango": "20 - 23 Feb 2027", "hitos": [] }
+        ]
+    },
+    {
+        "id": "barcelona",
+        "ciudad": "Barcelona",
+        "pais": "España",
+        "moneda": "EUR",
+        "timezone": "Europe/Madrid",
+        "lat": 41.3851,
+        "lon": 2.1734,
+        "descripcion": "Una ciudad bañada por el sol y el modernismo del arquitecto Gaudí. Famosa por sus tapas, el Barrio Gótico y por tener las montañas y la playa en el mismo lugar.",
+        "curiosidades": [
+            "La Sagrada Familia ha estado en construcción por más tiempo que las Pirámides de Egipto (comenzó en 1882 y aún no se termina).",
+            "Barcelona no tenía playas para el uso recreativo público; las limpiaron y construyeron la arena recién en 1992 para los Juegos Olímpicos.",
+            "El distrito del Eixample es famoso mundialmente por su perfecta cuadrícula geométrica octogonal, diseñada por el urbanista Ildefons Cerdà."
+        ],
+        "estadias": [
+            { "rango": "24 Feb 2027", "hitos": [] },
+            { "rango": "26 Feb 2027", "hitos": [] }
+        ]
+    },
+    {
+        "id": "andorra",
+        "ciudad": "Andorra la Vella",
+        "pais": "Andorra",
+        "moneda": "EUR",
+        "timezone": "Europe/Andorra",
+        "lat": 42.5063,
+        "lon": 1.5218,
+        "descripcion": "La capital más alta de Europa (1.023 metros de altitud), enclavada en los Pirineos entre España y Francia. Es el paraíso de las compras libres de impuestos y el punto neurálgico del esquí en invierno.",
+        "curiosidades": [
+            "Andorra es el único país del mundo cuyo idioma oficial es el catalán.",
+            "Es un 'coprincipado', lo que significa que tiene dos Jefes de Estado: el Obispo de Urgel en España y el Presidente de Francia (¡Emmanuel Macron es actualmente su copríncipe!).",
+            "El país no tiene ejército regular desde hace más de 700 años ni tampoco un banco central propio."
+        ],
+        "estadias": [
+            { "rango": "25 Feb 2027", "hitos": [] }
+        ]
+    },
+    {
+        "id": "madrid",
+        "ciudad": "Madrid",
+        "pais": "España",
+        "moneda": "EUR",
+        "timezone": "Europe/Madrid",
+        "lat": 40.4168,
+        "lon": -3.7038,
+        "descripcion": "El corazón de España no sabe dormir. Es famosa por sus grandes bulevares, los museos de talla mundial como el Prado y la costumbre sagrada de 'ir de tapas' por La Latina y comer bocadillos de calamares.",
+        "curiosidades": [
+            "El restaurante 'Sobrino de Botín', fundado en 1725, ostenta el récord Guinness del restaurante en funcionamiento más antiguo del mundo.",
+            "El nombre 'Madrid' tiene origen árabe (Majrit), que significa 'lugar de abundantes aguas'.",
+            "La Puerta del Sol alberga el 'Kilómetro Cero', desde donde se miden todas las carreteras radiales de España."
+        ],
+        "estadias": [
+            { "rango": "27 Feb 2027", "hitos": ["Fin del trayecto (Por ahora)"] }
         ]
     }
 ]
