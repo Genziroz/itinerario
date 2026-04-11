@@ -124,15 +124,22 @@
             // Iniciar el reloj local para esta ciudad
             actualizarHoraLocal(destino.id, destino.timezone);
             intervaloReloj = setInterval(() => actualizarHoraLocal(destino.id, destino.timezone), 1000);
+        
+            // Consultar tipo de cambio (Solo si aún dice "Cargando...")
+            const elementoDivisa = document.getElementById(`divisa-${destino.id}`);
+            if(elementoDivisa.innerText === "Cargando...") {
+                obtenerTipoCambio(destino.moneda, destino.id);
+            }
         }
 
+        // Función para cerrar la tarjeta expandida
         function closeCard(event, button) {
             event.stopPropagation(); 
             const card = button.closest('.card');
             card.classList.remove('expanded');
             document.body.style.overflow = 'auto';
             const slides = card.querySelector('.slides-container');
-            slides.scrollLeft = 0;
+            if (slides) slides.scrollLeft = 0;
 
             // Detener el reloj para ahorrar memoria
             clearInterval(intervaloReloj);
@@ -143,31 +150,32 @@
             const elemento = document.getElementById(`time-${idElemento}`);
             if(elemento) {
                 const opciones = { timeZone: zonaHoraria, hour: '2-digit', minute: '2-digit', second: '2-digit' };
-                const horaExacta = new Intl.DateTimeFormat('es-CL', opciones).format(new Date());
+                const horaExacta = new Intl.DateTimeFormat('es-ES', opciones).format(new Date());
                 elemento.innerText = horaExacta;
             }
         }
-// Función para consultar el tipo de cambio en tiempo real
-async function obtenerTipoCambio(monedaDestino, idElemento) {
-    const elemento = document.getElementById(`divisa-${idElemento}`);
-    
-    try {
-        // Consultamos una API pública y gratuita de divisas (Base: moneda del destino)
-        const respuesta = await fetch(`https://open.er-api.com/v6/latest/${monedaDestino}`);
-        const datos = await respuesta.json();
-        
-        if (datos && datos.rates && datos.rates.CLP) {
-            // Obtenemos el valor y lo redondeamos a 2 decimales
-            const valorCLP = datos.rates.CLP.toFixed(2);
-            elemento.innerText = `1 ${monedaDestino} = $${valorCLP} CLP`;
-        } else {
-            elemento.innerText = "Dato no disponible";
+
+        // Función para consultar el tipo de cambio en tiempo real
+        async function obtenerTipoCambio(monedaDestino, idElemento) {
+            const elemento = document.getElementById(`divisa-${idElemento}`);
+            
+            try {
+                // Consultamos una API pública y gratuita de divisas (Base: moneda del destino)
+                const respuesta = await fetch(`https://open.er-api.com/v6/latest/${monedaDestino}`);
+                const datos = await respuesta.json();
+                
+                if (datos && datos.rates && datos.rates.CLP) {
+                    // Obtenemos el valor y lo redondeamos a 2 decimales
+                    const valorCLP = datos.rates.CLP.toFixed(2);
+                    elemento.innerText = `1 ${monedaDestino} = $${valorCLP} CLP`;
+                } else {
+                    elemento.innerText = "Dato no disponible";
+                }
+            } catch (error) {
+                console.error("Error obteniendo divisa:", error);
+                elemento.innerText = "Error de red";
+            }
         }
-    } catch (error) {
-        console.error("Error obteniendo divisa:", error);
-        elemento.innerText = "Error de red";
-    }
-}
 
         // Iniciar la carga al abrir la página
         cargarDestinos();
