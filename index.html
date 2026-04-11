@@ -29,6 +29,7 @@
         .card.expanded .close-btn { display: block; }
         .close-btn:hover { background: rgba(255,255,255,0.4); }
 
+        /* Contenedor de diapositivas */
         .slides-container { display: none; width: 100%; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; }
         .card.expanded .slides-container { display: flex; }
         .slides-container::-webkit-scrollbar { display: none; }
@@ -43,6 +44,15 @@
         .widget h4 { color: var(--accent); margin: 0 0 10px 0; font-size: 1.2em; }
         .widget p { font-size: 1.5em; margin: 0; font-weight: bold; }
         .widget small { color: #ccc; display: block; margin-top: 5px; }
+
+        /* Estilos para la cápsula de Wikipedia */
+        .wiki-content { max-width: 800px; font-size: 1.2em; line-height: 1.6; color: #ddd; }
+        .wiki-content img { max-width: 100%; max-height: 300px; object-fit: cover; border-radius: 10px; margin-bottom: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.5); }
+        
+        /* Instrucción visual */
+        .swipe-hint { position: absolute; bottom: 30px; right: 50px; color: #aaa; font-weight: bold; animation: pulse 2s infinite; display: none; }
+        .card.expanded .swipe-hint { display: block; }
+        @keyframes pulse { 0% { opacity: 0.5; transform: translateX(0); } 50% { opacity: 1; transform: translateX(10px); } 100% { opacity: 0.5; transform: translateX(0); } }
     </style>
 </head>
 <body>
@@ -55,7 +65,7 @@
     <div class="grid" id="grid-destinos"></div>
 
     <script>
-        // Función principal: Cargar datos desde el archivo JSON
+        // Cargar datos desde el archivo JSON
         async function cargarDestinos() {
             try {
                 const respuesta = await fetch('datos.json');
@@ -67,7 +77,7 @@
             }
         }
 
-        // Generar el código HTML automáticamente basado en la "base de datos"
+        // Generar Tarjetas y Diapositivas
         function generarTarjetas(destinos) {
             const contenedor = document.getElementById('grid-destinos');
             
@@ -89,6 +99,9 @@
                         ${hitosHTML}
                     </div>
                     <button class="close-btn" onclick="closeCard(event, this)">×</button>
+                    
+                    <div class="swipe-hint">Desliza ➡️</div>
+
                     <div class="slides-container">
                         <div class="slide">
                             <h2>${destino.ciudad}</h2>
@@ -99,18 +112,23 @@
                                     <h4>Hora Local</h4>
                                     <p id="time-${destino.id}">Calculando...</p>
                                 </div>
-                                
                                 <div class="widget">
                                     <h4>Clima Actual</h4>
                                     <p id="clima-${destino.id}">Cargando...</p>
                                     <small id="desc-clima-${destino.id}"></small>
                                 </div>
-
                                 <div class="widget">
                                     <h4>Moneda</h4>
                                     <p>${destino.moneda}</p>
                                     <small id="divisa-${destino.id}">Cargando...</small>
                                 </div>
+                            </div>
+                        </div>
+
+                        <div class="slide">
+                            <h3>Cápsula Histórica</h3>
+                            <div class="wiki-content" id="wiki-${destino.id}">
+                                <p>Consultando los archivos históricos...</p>
                             </div>
                         </div>
                     </div>
@@ -121,27 +139,27 @@
 
         let intervaloReloj;
 
-        // Función para expandir tarjeta y activar los datos en vivo
+        // Expandir tarjeta y disparar APIs
         function expandCard(card, destino) {
             if (card.classList.contains('expanded')) return;
             card.classList.add('expanded');
             document.body.style.overflow = 'hidden';
 
-            // 1. Iniciar Reloj
+            // 1. Reloj
             actualizarHoraLocal(destino.id, destino.timezone);
             intervaloReloj = setInterval(() => actualizarHoraLocal(destino.id, destino.timezone), 1000);
 
-            // 2. Consultar Clima
+            // 2. Clima
             const elementoClima = document.getElementById(`clima-${destino.id}`);
-            if(elementoClima.innerText === "Cargando...") {
-                obtenerClima(destino.ciudad, destino.id);
-            }
+            if(elementoClima.innerText === "Cargando...") obtenerClima(destino.ciudad, destino.id);
 
-            // 3. Consultar Divisa
+            // 3. Divisa
             const elementoDivisa = document.getElementById(`divisa-${destino.id}`);
-            if(elementoDivisa.innerText === "Cargando...") {
-                obtenerTipoCambio(destino.moneda, destino.id);
-            }
+            if(elementoDivisa.innerText === "Cargando...") obtenerTipoCambio(destino.moneda, destino.id);
+
+            // 4. Wikipedia
+            const elementoWiki = document.getElementById(`wiki-${destino.id}`);
+            if(elementoWiki.innerHTML.includes("Consultando")) obtenerWikipedia(destino.ciudad, destino.id);
         }
 
         // Cerrar tarjeta
@@ -151,73 +169,93 @@
             card.classList.remove('expanded');
             document.body.style.overflow = 'auto';
             const slides = card.querySelector('.slides-container');
-            slides.scrollLeft = 0;
+            slides.scrollLeft = 0; // Volver a la diapositiva 1
             clearInterval(intervaloReloj);
         }
 
-        // LÓGICA DE APIS Y TIEMPO REAL
+        // --- FUNCIONES DE APIs ---
 
-        // Función: Hora Local
+        // Hora
         function actualizarHoraLocal(idElemento, zonaHoraria) {
             const elemento = document.getElementById(`time-${idElemento}`);
             if(elemento) {
                 const opciones = { timeZone: zonaHoraria, hour: '2-digit', minute: '2-digit', second: '2-digit' };
-                const horaExacta = new Intl.DateTimeFormat('es-CL', opciones).format(new Date());
-                elemento.innerText = horaExacta;
+                elemento.innerText = new Intl.DateTimeFormat('es-CL', opciones).format(new Date());
             }
         }
 
-        // Función: Clima (OpenWeatherMap)
+        // Clima
         async function obtenerClima(ciudadCruda, idElemento) {
             const elementoClima = document.getElementById(`clima-${idElemento}`);
             const elementoDesc = document.getElementById(`desc-clima-${idElemento}`);
-            
-            // Truco: Si la ciudad dice "Roma & Vaticano", buscamos solo "Roma"
             const ciudad = ciudadCruda.split('&')[0].trim();
             const apiKey = "ea94bc98ee482fed33c2d311bccabff0"; 
             
             try {
                 const respuesta = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${ciudad}&units=metric&lang=es&appid=${apiKey}`);
                 if (!respuesta.ok) throw new Error('Ciudad no encontrada');
-                
                 const datos = await respuesta.json();
-                const temp = Math.round(datos.main.temp);
-                const descripcion = datos.weather[0].description;
                 
                 let icono = "🌡️";
-                if(descripcion.includes("lluvia") || descripcion.includes("llovizna")) icono = "🌧️";
-                else if(descripcion.includes("nubes") || descripcion.includes("nuboso") || descripcion.includes("niebla")) icono = "☁️";
-                else if(descripcion.includes("claro") || descripcion.includes("sol")) icono = "☀️";
-                else if(descripcion.includes("nieve")) icono = "❄️";
+                if(datos.weather[0].description.includes("lluvia")) icono = "🌧️";
+                else if(datos.weather[0].description.includes("nube") || datos.weather[0].description.includes("niebla")) icono = "☁️";
+                else if(datos.weather[0].description.includes("claro") || datos.weather[0].description.includes("sol")) icono = "☀️";
+                else if(datos.weather[0].description.includes("nieve")) icono = "❄️";
 
-                elementoClima.innerText = `${icono} ${temp}°C`;
-                elementoDesc.innerText = descripcion.charAt(0).toUpperCase() + descripcion.slice(1);
+                elementoClima.innerText = `${icono} ${Math.round(datos.main.temp)}°C`;
+                elementoDesc.innerText = datos.weather[0].description.charAt(0).toUpperCase() + datos.weather[0].description.slice(1);
             } catch (error) {
-                console.error("Error obteniendo clima:", error);
                 elementoClima.innerText = "--°C";
                 elementoDesc.innerText = "No disponible";
             }
         }
 
-        // Función: Tipo de Cambio (ExchangeRate-API)
+        // Divisas
         async function obtenerTipoCambio(monedaDestino, idElemento) {
             const elemento = document.getElementById(`divisa-${idElemento}`);
             try {
                 const respuesta = await fetch(`https://open.er-api.com/v6/latest/${monedaDestino}`);
                 const datos = await respuesta.json();
-                if (datos && datos.rates && datos.rates.CLP) {
-                    const valorCLP = datos.rates.CLP.toFixed(2);
-                    elemento.innerText = `1 ${monedaDestino} = $${valorCLP} CLP`;
+                if (datos?.rates?.CLP) {
+                    elemento.innerText = `1 ${monedaDestino} = $${datos.rates.CLP.toFixed(2)} CLP`;
                 } else {
                     elemento.innerText = "Dato no disponible";
                 }
             } catch (error) {
-                console.error("Error obteniendo divisa:", error);
                 elemento.innerText = "Error de red";
             }
         }
 
-        // Iniciar la carga al abrir la página
+        // Wikipedia (NUEVA FUNCIÓN)
+        async function obtenerWikipedia(ciudadCruda, idElemento) {
+            const contenedor = document.getElementById(`wiki-${idElemento}`);
+            const ciudad = ciudadCruda.split('&')[0].trim(); // Si dice "Roma & Vaticano", busca "Roma"
+
+            try {
+                // Usamos la API REST de Wikipedia en español
+                const url = `https://es.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(ciudad)}`;
+                const respuesta = await fetch(url);
+                if (!respuesta.ok) throw new Error('Artículo no encontrado');
+                
+                const datos = await respuesta.json();
+                
+                // Armamos el HTML con la foto y el texto que nos da Wikipedia
+                let html = ``;
+                if (datos.thumbnail && datos.thumbnail.source) {
+                    html += `<img src="${datos.thumbnail.source}" alt="${ciudad}">`;
+                }
+                html += `<p>${datos.extract}</p>`;
+                
+                // Agregamos un link por si quieren leer más
+                html += `<p><a href="${datos.content_urls.desktop.page}" target="_blank" style="color: var(--accent);">Leer artículo completo en Wikipedia →</a></p>`;
+
+                contenedor.innerHTML = html;
+            } catch (error) {
+                console.error("Error en Wikipedia:", error);
+                contenedor.innerHTML = `<p>No pudimos conectar con los archivos históricos de ${ciudad} en este momento.</p>`;
+            }
+        }
+
         cargarDestinos();
     </script>
 </body>
