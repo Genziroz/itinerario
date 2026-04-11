@@ -8,14 +8,15 @@
     <style>
         :root { --bg-color: #121212; --text-color: #f4f4f4; --card-bg: #1e1e1e; --accent: #d4af37; --border-color: #333; }
         body { margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: var(--bg-color); color: var(--text-color); overflow-x: hidden; }
-        header { text-align: center; padding: 40px 20px; position: relative; }
+        header { text-align: center; padding: 40px 20px 20px 20px; position: relative; }
         h1 { color: var(--accent); margin-bottom: 5px; font-size: 2.5em; }
         
-        /* CONTADOR REGRESIVO */
+        /* CONTADOR REGRESIVO Y ESTADÍSTICAS */
         .countdown-container { color: #aaa; font-size: 1.2em; margin-top: 10px; font-weight: bold; letter-spacing: 2px; }
+        .trip-stats { margin-top: 20px; font-size: 1.1em; color: var(--accent); font-weight: bold; background: rgba(212, 175, 55, 0.1); display: inline-block; padding: 10px 25px; border-radius: 20px; border: 1px solid rgba(212, 175, 55, 0.3); box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
         
         /* BOTÓN DE RUTA GLOBAL */
-        .btn-ruta { background-color: var(--accent); color: #000; border: none; padding: 12px 25px; font-size: 1.1em; font-weight: bold; border-radius: 25px; cursor: pointer; margin-top: 20px; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 10px rgba(212, 175, 55, 0.3); }
+        .btn-ruta { display: block; margin: 25px auto 0 auto; background-color: var(--accent); color: #000; border: none; padding: 12px 25px; font-size: 1.1em; font-weight: bold; border-radius: 25px; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 10px rgba(212, 175, 55, 0.3); }
         .btn-ruta:hover { transform: scale(1.05); box-shadow: 0 6px 15px rgba(212, 175, 55, 0.5); }
 
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; padding: 20px; max-width: 1200px; margin: 0 auto; }
@@ -31,7 +32,7 @@
 
         /* ESTADO EXPANDIDO (TARJETAS Y MAPA GLOBAL) */
         .card.expanded, .overlay-mapa { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 1000; display: flex; flex-direction: column; background-color: var(--bg-color); border: none; border-radius: 0; }
-        .overlay-mapa { z-index: 2000; display: none; } /* Oculto por defecto */
+        .overlay-mapa { z-index: 2000; display: none; }
         .overlay-mapa.active { display: flex; }
 
         .close-btn { position: absolute; top: 20px; right: 30px; background: rgba(255,255,255,0.1); color: white; border: 1px solid #444; font-size: 24px; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; z-index: 2001; display: none; }
@@ -73,6 +74,11 @@
         <div class="countdown-container">
             ⏳ Faltan: <span id="countdown">Calculando...</span>
         </div>
+        
+        <div id="trip-stats" class="trip-stats">
+            Calculando ruta...
+        </div>
+
         <button class="btn-ruta" onclick="abrirMapaGeneral()">🗺️ Ver Ruta Completa</button>
     </header>
 
@@ -89,17 +95,39 @@
     <script>
         let maps = {}; 
         let mapaGlobal = null;
-        let destinosDatos = []; // Guardaremos los datos aquí para dibujar la ruta
+        let destinosDatos = []; 
 
         // --- CARGA DE DATOS ---
         async function cargarDestinos() {
             try {
                 const respuesta = await fetch('datos.json');
-                destinosDatos = await respuesta.json(); // Guardamos en variable global
+                destinosDatos = await respuesta.json(); 
                 generarTarjetas(destinosDatos);
+                calcularEstadisticas(destinosDatos); // Llamamos al calculador mágico
             } catch (error) {
                 console.error("Error al cargar JSON:", error);
             }
+        }
+
+        // --- CALCULAR ESTADÍSTICAS ÉPICAS ---
+        function calcularEstadisticas(destinos) {
+            // Contar ciudades
+            const numCiudades = destinos.length;
+            
+            // Contar países únicos (Usamos un Set para que no cuente Inglaterra o Gales dos veces)
+            const paisesUnicos = new Set(destinos.map(d => d.pais)).size;
+            
+            // Calcular días totales (Desde el vuelo el 18 Dic 2026 hasta el 27 Feb 2027)
+            const fechaInicio = new Date('2026-12-18T00:00:00').getTime();
+            const fechaFin = new Date('2027-02-27T00:00:00').getTime();
+            const diasTotales = Math.round((fechaFin - fechaInicio) / (1000 * 60 * 60 * 24)) + 1;
+
+            // Inyectar en el HTML
+            document.getElementById('trip-stats').innerHTML = `
+                🗺️ ${paisesUnicos} Países &nbsp;&nbsp;|&nbsp;&nbsp; 
+                📍 ${numCiudades} Ciudades &nbsp;&nbsp;|&nbsp;&nbsp; 
+                📅 ${diasTotales} Días de Aventura
+            `;
         }
 
         // --- GENERADOR DE INTERFAZ ---
@@ -131,9 +159,7 @@
                         <div class="slide">
                             <h2>${destino.ciudad}, ${destino.pais}</h2>
                             <div class="city-intro">${destino.descripcion || "Descripción en construcción..."}</div>
-                            
                             <div class="stay-list">${estadiaHTML}</div>
-                            
                             <div class="live-dashboard">
                                 <div class="widget"><h4>Hora Local</h4><p id="time-${destino.id}">--</p></div>
                                 <div class="widget"><h4>Clima Actual</h4><p id="clima-${destino.id}">--</p></div>
@@ -158,27 +184,22 @@
 
         let intervaloReloj;
 
-        // --- CONTROL DE APERTURA DE TARJETA INDIVIDUAL ---
         function expandCard(card, destino) {
             if (card.classList.contains('expanded')) return;
             card.classList.add('expanded');
             document.body.style.overflow = 'hidden';
 
-            // 1. Reloj
             actualizarHoraLocal(destino.id, destino.timezone);
             intervaloReloj = setInterval(() => actualizarHoraLocal(destino.id, destino.timezone), 1000);
             
-            // 2. Clima y Divisa
             obtenerClima(destino.ciudad, destino.id);
             obtenerTipoCambio(destino.moneda, destino.id);
             
-            // 3. Curiosidad Aleatoria
             if(destino.curiosidades && destino.curiosidades.length > 0) {
                 const curiosidadAleatoria = destino.curiosidades[Math.floor(Math.random() * destino.curiosidades.length)];
                 document.getElementById(`curiosidad-${destino.id}`).innerText = `"${curiosidadAleatoria}"`;
             }
 
-            // 4. Inicializar Mapa Individual
             setTimeout(() => {
                 const mapId = `map-${destino.id}`;
                 if (!maps[mapId]) {
@@ -201,40 +222,33 @@
             card.querySelector('.slides-container').scrollLeft = 0;
         }
 
-        // --- FUNCIONES DEL MAPA GLOBAL ---
         function abrirMapaGeneral() {
             const overlay = document.getElementById('overlay-ruta');
             overlay.classList.add('active');
             document.body.style.overflow = 'hidden';
 
-            // Darle tiempo a la pantalla de mostrarse antes de cargar el mapa
             setTimeout(() => {
                 if (!mapaGlobal) {
-                    mapaGlobal = L.map('mapa-global').setView([48.0, 10.0], 4); // Centro de Europa
+                    mapaGlobal = L.map('mapa-global').setView([48.0, 10.0], 4); 
                     
-                    // Capa oscura para mantener el estilo
                     L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
                         attribution: '&copy; OpenStreetMap &copy; CARTO'
                     }).addTo(mapaGlobal);
 
-                    // Extraer coordenadas de todas las ciudades para dibujar la línea
                     const rutaCoordenadas = destinosDatos.map(d => [d.lat, d.lon]);
 
-                    // Dibujar la línea de la ruta
                     const lineaRuta = L.polyline(rutaCoordenadas, {
-                        color: '#d4af37', // Color dorado
+                        color: '#d4af37', 
                         weight: 3,
                         opacity: 0.8,
-                        dashArray: '10, 10' // Línea punteada
+                        dashArray: '10, 10' 
                     }).addTo(mapaGlobal);
 
-                    // Poner un pin en cada ciudad
                     destinosDatos.forEach(d => {
                         L.marker([d.lat, d.lon]).addTo(mapaGlobal)
                             .bindPopup(`<b>${d.ciudad}</b><br>${d.pais}`);
                     });
 
-                    // Ajustar el zoom automáticamente para que quepa toda la ruta
                     mapaGlobal.fitBounds(lineaRuta.getBounds());
                 } else {
                     mapaGlobal.invalidateSize();
@@ -248,10 +262,7 @@
             document.body.style.overflow = 'auto';
         }
 
-
         // --- FUNCIONES Y APIs ---
-
-        // Contador Regresivo
         function iniciarContador() {
             const fechaViaje = new Date('December 18, 2026 00:00:00').getTime();
             setInterval(function() {
@@ -269,7 +280,6 @@
             }, 1000);
         }
 
-        // Clima
         async function obtenerClima(ciudad, id) {
             const apiKey = "ea94bc98ee482fed33c2d311bccabff0";
             try {
@@ -280,7 +290,6 @@
             } catch(e) { document.getElementById(`clima-${id}`).innerText = "No disponible"; }
         }
 
-        // Divisas
         async function obtenerTipoCambio(moneda, id) {
             try {
                 const res = await fetch(`https://open.er-api.com/v6/latest/${moneda}`);
@@ -290,13 +299,11 @@
             } catch(e) { document.getElementById(`divisa-${id}`).innerText = "No disp."; }
         }
 
-        // Reloj Local
         function actualizarHoraLocal(id, tz) {
             const el = document.getElementById(`time-${id}`);
             if(el) el.innerText = new Intl.DateTimeFormat('es-CL', { timeZone: tz, hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(new Date());
         }
 
-        // --- INICIO DE LA APLICACIÓN ---
         iniciarContador();
         cargarDestinos();
     </script>
