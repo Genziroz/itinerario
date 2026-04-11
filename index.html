@@ -13,12 +13,12 @@
         
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; padding: 20px; max-width: 1200px; margin: 0 auto; }
         
-        /* DISEÑO DE TARJETA SIN IMAGEN */
+        /* DISEÑO DE TARJETA */
         .card { 
             background-color: var(--card-bg); 
             border: 1px solid var(--border-color);
             border-radius: 15px; 
-            height: 200px; /* Un poco más bajitas para que se vean más estilizadas */
+            min-height: 220px; /* Un poco flexible para acomodar múltiples fechas */
             cursor: pointer; 
             position: relative; 
             overflow: hidden; 
@@ -27,7 +27,7 @@
         }
         .card:hover { 
             transform: translateY(-5px); 
-            border-color: var(--accent); /* El borde se ilumina al pasar el mouse */
+            border-color: var(--accent); 
         }
         
         .card-cover { 
@@ -36,12 +36,23 @@
             box-sizing: border-box; 
             display: flex; 
             flex-direction: column; 
-            justify-content: center; /* Centramos el texto verticalmente */
-            align-items: center; /* Centramos el texto horizontalmente */
+            justify-content: center; 
+            align-items: center; 
             text-align: center;
         }
         .card-cover h2 { margin: 0; color: var(--accent); font-size: 2em; }
-        .card-cover p { color: #aaa; margin-top: 5px; font-size: 1.1em; }
+        .card-cover p { color: #aaa; margin: 5px 0 15px 0; font-size: 1.1em; }
+        
+        /* Contenedor de las fechas en la portada */
+        .cover-dates {
+            color: #888;
+            font-size: 0.9em;
+            line-height: 1.5;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 10px;
+            border-radius: 8px;
+            width: 80%;
+        }
 
         /* ESTADO EXPANDIDO */
         .card.expanded { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 1000; display: flex; flex-direction: column; background-color: var(--bg-color); border: none; border-radius: 0; }
@@ -84,7 +95,7 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
     <script>
-        let maps = {}; // Para guardar las instancias de los mapas
+        let maps = {}; 
 
         async function cargarDestinos() {
             try {
@@ -102,10 +113,12 @@
             destinos.forEach(destino => {
                 const card = document.createElement('div');
                 card.className = 'card';
-                // Ya no cargamos la imagen de fondo
                 card.onclick = function() { expandCard(this, destino) };
 
-                // Crear lista de estadías para Slide 1
+                // Extraemos solo las fechas para mostrarlas en la portada
+                let fechasPortadaHTML = destino.estadias.map(e => `<span>${e.rango}</span>`).join('<br>');
+
+                // Crear lista detallada de estadías para la Slide 1
                 let estadiaHTML = destino.estadias.map(e => `
                     <div class="stay-item">
                         <strong>📅 ${e.rango}</strong><br>
@@ -117,6 +130,9 @@
                     <div class="card-cover">
                         <h2>${destino.ciudad}</h2>
                         <p>${destino.pais}</p>
+                        <div class="cover-dates">
+                            ${fechasPortadaHTML}
+                        </div>
                     </div>
                     <button class="close-btn" onclick="closeCard(event, this)">×</button>
                     
@@ -156,7 +172,6 @@
             card.classList.add('expanded');
             document.body.style.overflow = 'hidden';
 
-            // Ejecutar APIs
             actualizarHoraLocal(destino.id, destino.timezone);
             intervaloReloj = setInterval(() => actualizarHoraLocal(destino.id, destino.timezone), 1000);
             obtenerClima(destino.ciudad, destino.id);
@@ -167,13 +182,11 @@
                 obtenerWikipedia(destino.ciudad, destino.id);
             }
 
-            // INICIALIZAR MAPA
             setTimeout(() => {
                 const mapId = `map-${destino.id}`;
                 if (!maps[mapId]) {
                     const map = L.map(mapId).setView([destino.lat, destino.lon], 13);
                     
-                    // Capa oscura para el mapa, que combina con nuestro diseño
                     L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
                         attribution: '&copy; OpenStreetMap &copy; CARTO'
                     }).addTo(map);
