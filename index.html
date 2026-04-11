@@ -3,272 +3,153 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Viaje Europa 2026-2027</title>
+    <title>Dashboard Viaje Europa 26/27</title>
     <style>
-        :root {
-            --bg-color: #1a1a1a;
-            --text-color: #f4f4f4;
-            --card-bg: #2a2a2a;
-            --accent: #d4af37;
-        }
-        body {
-            margin: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            overflow-x: hidden;
-        }
-        header {
-            text-align: center;
-            padding: 40px 20px;
-        }
+        :root { --bg-color: #1a1a1a; --text-color: #f4f4f4; --card-bg: #2a2a2a; --accent: #d4af37; }
+        body { margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: var(--bg-color); color: var(--text-color); overflow-x: hidden; }
+        header { text-align: center; padding: 40px 20px; }
         h1 { color: var(--accent); margin-bottom: 5px; }
         .subtitle { color: #aaa; font-size: 1.1em; }
         
-        /* Cuadrícula de tarjetas */
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-            padding: 20px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        /* Tarjeta en estado normal */
-        .card {
-            background-color: var(--card-bg);
-            border-radius: 15px;
-            height: 250px;
-            cursor: pointer;
-            position: relative;
-            overflow: hidden;
-            transition: transform 0.3s;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
-        }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; padding: 20px; max-width: 1200px; margin: 0 auto; }
+        
+        .card { background-color: var(--card-bg); border-radius: 15px; height: 250px; cursor: pointer; position: relative; overflow: hidden; transition: transform 0.3s; box-shadow: 0 10px 20px rgba(0,0,0,0.5); background-size: cover; background-position: center;}
         .card:hover { transform: translateY(-5px); }
         
-        /* Portada de la tarjeta */
-        .card-cover {
-            padding: 20px;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            background: linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0.2));
-        }
+        .card-cover { padding: 20px; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; background: linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0.2)); }
         .card-cover h2 { margin: 0; color: var(--accent); font-size: 1.8em;}
         .card-cover p { margin: 5px 0 0 0; color: #ccc; }
         .card-cover .notes { font-size: 0.9em; font-weight: bold; color: #fff; margin-top: 10px; }
 
-        /* Estilos de las imágenes de fondo (De ejemplo) */
-        .bg-london { background: url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80') center/cover; }
-        .bg-oxford { background: url('https://images.unsplash.com/photo-1603986161109-880ea97424f6?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80') center/cover; }
-        .bg-edinburgh { background: url('https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80') center/cover; }
-        .bg-rome { background: url('https://images.unsplash.com/photo-1552832230-c0197dd311b5?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80') center/cover; }
-
-        /* ESTADO EXPANDIDO (MODO PRESENTACIÓN) */
-        .card.expanded {
-            position: fixed;
-            top: 0; left: 0; width: 100vw; height: 100vh;
-            z-index: 1000;
-            border-radius: 0;
-            cursor: default;
-            display: flex;
-            flex-direction: column;
-            background-color: var(--bg-color);
-        }
-        .card.expanded .card-cover { display: none; } /* Ocultar portada al expandir */
+        /* ESTADO EXPANDIDO */
+        .card.expanded { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 1000; border-radius: 0; cursor: default; display: flex; flex-direction: column; background-color: var(--bg-color); background-image: none !important; }
+        .card.expanded .card-cover { display: none; }
         
-        /* Botón de cerrar */
-        .close-btn {
-            position: absolute;
-            top: 20px; right: 30px;
-            background: rgba(255,255,255,0.2);
-            color: white;
-            border: none;
-            font-size: 24px;
-            width: 40px; height: 40px;
-            border-radius: 50%;
-            cursor: pointer;
-            z-index: 1001;
-            display: none;
-        }
+        .close-btn { position: absolute; top: 20px; right: 30px; background: rgba(255,255,255,0.2); color: white; border: none; font-size: 24px; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; z-index: 1001; display: none; }
         .card.expanded .close-btn { display: block; }
         .close-btn:hover { background: rgba(255,255,255,0.4); }
 
-        /* Diapositivas horizontales */
-        .slides-container {
-            display: none;
-            width: 100%;
-            height: 100%;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory; /* Esto hace el efecto PowerPoint */
-            scroll-behavior: smooth;
-        }
+        .slides-container { display: none; width: 100%; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; }
         .card.expanded .slides-container { display: flex; }
+        .slides-container::-webkit-scrollbar { display: none; }
         
-        /* Cada lámina de la presentación */
-        .slide {
-            min-width: 100vw;
-            height: 100vh;
-            scroll-snap-align: start;
-            padding: 80px 10%;
-            box-sizing: border-box;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
+        .slide { min-width: 100vw; height: 100vh; scroll-snap-align: start; padding: 80px 10%; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; }
         .slide h2 { color: var(--accent); font-size: 3em; margin-bottom: 20px; }
         .slide h3 { color: #fff; font-size: 1.8em; margin-bottom: 15px; }
-        .slide p { font-size: 1.2em; line-height: 1.6; max-width: 800px; color: #ddd; }
         
-        /* Instrucción de scroll */
-        .swipe-hint {
-            position: absolute;
-            bottom: 30px; left: 50%;
-            transform: translateX(-50%);
-            color: #aaa;
-            animation: pulse 2s infinite;
-            display: none;
-        }
-        .card.expanded .swipe-hint { display: block; }
-        @keyframes pulse { 0% { opacity: 0.5; } 50% { opacity: 1; } 100% { opacity: 0.5; } }
-        
-        /* Ocultar scrollbar para estética */
-        .slides-container::-webkit-scrollbar { display: none; }
+        /* Dashboard en vivo */
+        .live-dashboard { display: flex; gap: 20px; margin-top: 30px; background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px; }
+        .widget { text-align: center; flex: 1; }
+        .widget h4 { color: var(--accent); margin: 0 0 10px 0; font-size: 1.2em; }
+        .widget p { font-size: 1.5em; margin: 0; font-weight: bold; }
     </style>
 </head>
 <body>
 
     <header>
         <h1>Aventura Europa 26/27</h1>
-        <p class="subtitle">18 Dic 2026 - 27 Feb 2027</p>
+        <p class="subtitle">Dashboard Dinámico</p>
     </header>
 
-    <div class="grid">
-        <div class="card bg-london" onclick="expandCard(this)">
-            <div class="card-cover">
-                <h2>Londres & Gales</h2>
-                <p>19 Dic - 22 Dic 2026</p>
-                <div class="notes">🎉 Cumple de Sol (22 Dic)</div>
-            </div>
-            <button class="close-btn" onclick="closeCard(event, this)">×</button>
-            <div class="swipe-hint">Desliza o usa ➡️ para navegar</div>
-            
-            <div class="slides-container">
-                <div class="slide">
-                    <h2>Londres y Cardiff</h2>
-                    <p><strong>Fechas:</strong> 19 de Diciembre al 22 de Diciembre.</p>
-                    <p>El viaje comienza pisando fuerte en el Reino Unido. Un par de días en la capital inglesa y un salto rápido a Cardiff, la vibrante capital de Gales.</p>
-                    <p><strong>Hito del destino:</strong> ¡El cumpleaños de Sol el 22 de diciembre de vuelta en Londres!</p>
-                </div>
-                <div class="slide">
-                    <h3>Cápsula Histórica: El Dragón Rojo</h3>
-                    <p>Cardiff es una ciudad de castillos. Gales tiene más castillos por kilómetro cuadrado que cualquier otro país de Europa. El Castillo de Cardiff, justo en el centro de la ciudad, tiene raíces romanas y una arquitectura gótica victoriana exuberante. ¡Perfecto para sentirse en una película de época!</p>
-                </div>
-                <div class="slide">
-                    <h3>Mapa y Puntos Clave</h3>
-                    <p><em>(Aquí integraremos el mapa interactivo de Leaflet.js con marcadores en el Big Ben, el Castillo de Cardiff y el lugar de celebración del cumple de Sol).</em></p>
-                </div>
-            </div>
-        </div>
-
-        <div class="card bg-oxford" onclick="expandCard(this)">
-            <div class="card-cover">
-                <h2>Oxford & Navidad</h2>
-                <p>23 Dic - 27 Dic 2026</p>
-                <div class="notes">💍 Ruta Tolkien & Navidad Londinense</div>
-            </div>
-            <button class="close-btn" onclick="closeCard(event, this)">×</button>
-            <div class="swipe-hint">Desliza o usa ➡️ para navegar</div>
-            
-            <div class="slides-container">
-                <div class="slide">
-                    <h2>Oxford y la Magia Navideña</h2>
-                    <p><strong>Fechas:</strong> 23 de Diciembre al 27 de Diciembre.</p>
-                    <p>Un desvío literario a la ciudad de las agujas soñadoras antes de regresar a Londres para pasar la Nochebuena y la Navidad bajo las luces de Oxford Street y Winter Wonderland.</p>
-                </div>
-                <div class="slide">
-                    <h3>Tras los pasos de J.R.R. Tolkien</h3>
-                    <p>Oxford no es solo una universidad, es la cuna de la Tierra Media. Aquí, J.R.R. Tolkien enseñó anglosajón y se reunía con los "Inklings" (incluyendo a C.S. Lewis) en el pub The Eagle and Child para leer en voz alta los primeros borradores de <em>El Señor de los Anillos</em>. Podrán visitar su tumba en el cementerio de Wolvercote.</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="card bg-edinburgh" onclick="expandCard(this)">
-            <div class="card-cover">
-                <h2>Edimburgo</h2>
-                <p>28 Dic 2026 - 2 Ene 2027</p>
-                <div class="notes">🔥 Torchlight & Hogmanay</div>
-            </div>
-            <button class="close-btn" onclick="closeCard(event, this)">×</button>
-            <div class="swipe-hint">Desliza o usa ➡️ para navegar</div>
-            
-            <div class="slides-container">
-                <div class="slide">
-                    <h2>Fin de Año Escocés</h2>
-                    <p><strong>Fechas:</strong> 28 de Diciembre al 2 de Enero.</p>
-                    <p>Pocos lugares en el mundo celebran el fin de año como Escocia. Edimburgo se transforma en un festival de fuego, música y tradición.</p>
-                </div>
-                <div class="slide">
-                    <h3>¿Qué es el Hogmanay?</h3>
-                    <p>Los escoceses se toman el Año Nuevo tan en serio que tienen su propia palabra para ello. La fiesta dura varios días, comenzando el 29 de diciembre con la <strong>Torchlight Procession</strong> (Procesión de las Antorchas), donde miles de personas desfilan por la Royal Mile formando un río de fuego con estética vikinga. ¡Prepárense para el frío y los fuegos artificiales sobre el Castillo de Edimburgo!</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="card bg-rome" onclick="expandCard(this)">
-            <div class="card-cover">
-                <h2>Roma & Vaticano</h2>
-                <p>3 Ene - 6 Ene 2027</p>
-                <div class="notes">🎂 Cumple de Lia (5 Ene)</div>
-            </div>
-            <button class="close-btn" onclick="closeCard(event, this)">×</button>
-            <div class="swipe-hint">Desliza o usa ➡️ para navegar</div>
-            
-            <div class="slides-container">
-                <div class="slide">
-                    <h2>La Ciudad Eterna</h2>
-                    <p><strong>Fechas:</strong> 3 de Enero al 6 de Enero.</p>
-                    <p>Cambio radical de clima y de cultura. Vuelo desde Escocia directo al corazón del Imperio Romano y al estado más pequeño del mundo: el Vaticano.</p>
-                    <p><strong>Hito del destino:</strong> ¡El cumpleaños de Lia el 5 de enero, un broche de oro antes de que regrese a Chile el día 9 desde Irlanda!</p>
-                </div>
-                <div class="slide">
-                    <h3>Cápsula Histórica: El Coliseo y sus Secretos</h3>
-                    <p>Más allá de los gladiadores, el Coliseo tenía un techo retráctil (el *velarium*) operado por marineros de la flota romana para proteger al público del sol. Incluso, en sus primeros años, ¡se inundaba para recrear batallas navales a escala real!</p>
-                </div>
-            </div>
-        </div>
-
-    </div>
+    <div class="grid" id="grid-destinos"></div>
 
     <script>
-        function expandCard(card) {
-            // Si ya está expandida, no hacer nada
+        // Función principal: Cargar datos desde el archivo JSON
+        async function cargarDestinos() {
+            try {
+                const respuesta = await fetch('datos.json');
+                const destinos = await respuesta.json();
+                generarTarjetas(destinos);
+            } catch (error) {
+                console.error("Error al cargar el itinerario:", error);
+                document.getElementById('grid-destinos').innerHTML = "<p>Hubo un error cargando los datos. Asegúrate de que datos.json existe y está bien formateado.</p>";
+            }
+        }
+
+        // Generar el código HTML automáticamente basado en la "base de datos"
+        function generarTarjetas(destinos) {
+            const contenedor = document.getElementById('grid-destinos');
+            
+            destinos.forEach(destino => {
+                // Crear el elemento tarjeta
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.style.backgroundImage = `url('${destino.imagen}')`;
+                card.onclick = function() { expandCard(this, destino) };
+
+                // Formatear los hitos/notas
+                let hitosHTML = '';
+                if(destino.hitos && destino.hitos.length > 0) {
+                    hitosHTML = `<div class="notes">${destino.hitos.join(' • ')}</div>`;
+                }
+
+                // Inyectar el contenido principal (La Portada)
+                card.innerHTML = `
+                    <div class="card-cover">
+                        <h2>${destino.ciudad}</h2>
+                        <p>${destino.rangoFechas} | ${destino.pais}</p>
+                        ${hitosHTML}
+                    </div>
+                    <button class="close-btn" onclick="closeCard(event, this)">×</button>
+                    <div class="slides-container">
+                        <div class="slide">
+                            <h2>${destino.ciudad}</h2>
+                            <p><strong>Fechas:</strong> ${destino.rangoFechas}</p>
+                            
+                            <div class="live-dashboard">
+                                <div class="widget">
+                                    <h4>Hora Local</h4>
+                                    <p id="time-${destino.id}">Calculando...</p>
+                                </div>
+                                <div class="widget">
+                                    <h4>Moneda</h4>
+                                    <p>${destino.moneda}</p>
+                                    <small>(Divisas en camino...)</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                contenedor.appendChild(card);
+            });
+        }
+
+        // Función para expandir tarjeta y activar relojes
+        let intervaloReloj;
+        function expandCard(card, destino) {
             if (card.classList.contains('expanded')) return;
-            
-            // Añade la clase que la hace pantalla completa
             card.classList.add('expanded');
-            
-            // Previene que el body de fondo haga scroll
             document.body.style.overflow = 'hidden';
+
+            // Iniciar el reloj local para esta ciudad
+            actualizarHoraLocal(destino.id, destino.timezone);
+            intervaloReloj = setInterval(() => actualizarHoraLocal(destino.id, destino.timezone), 1000);
         }
 
         function closeCard(event, button) {
-            // Evita que el clic en la 'X' se propague y vuelva a abrir la tarjeta
             event.stopPropagation(); 
-            
             const card = button.closest('.card');
             card.classList.remove('expanded');
-            
-            // Restaura el scroll de la página principal
             document.body.style.overflow = 'auto';
-            
-            // Vuelve las diapositivas al inicio
             const slides = card.querySelector('.slides-container');
             slides.scrollLeft = 0;
+
+            // Detener el reloj para ahorrar memoria
+            clearInterval(intervaloReloj);
         }
+
+        // Lógica de "Tiempo Real": Calcular hora exacta en el destino
+        function actualizarHoraLocal(idElemento, zonaHoraria) {
+            const elemento = document.getElementById(`time-${idElemento}`);
+            if(elemento) {
+                const opciones = { timeZone: zonaHoraria, hour: '2-digit', minute: '2-digit', second: '2-digit' };
+                const horaExacta = new Intl.DateTimeFormat('es-CL', opciones).format(new Date());
+                elemento.innerText = horaExacta;
+            }
+        }
+
+        // Iniciar la carga al abrir la página
+        cargarDestinos();
     </script>
 </body>
 </html>
