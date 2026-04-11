@@ -38,10 +38,11 @@
         .slide h3 { color: #fff; font-size: 1.8em; margin-bottom: 15px; }
         
         /* Dashboard en vivo */
-        .live-dashboard { display: flex; gap: 20px; margin-top: 30px; background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px; }
-        .widget { text-align: center; flex: 1; }
+        .live-dashboard { display: flex; gap: 15px; margin-top: 30px; background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px; flex-wrap: wrap; justify-content: space-around; }
+        .widget { text-align: center; flex: 1; min-width: 150px; }
         .widget h4 { color: var(--accent); margin: 0 0 10px 0; font-size: 1.2em; }
         .widget p { font-size: 1.5em; margin: 0; font-weight: bold; }
+        .widget small { color: #ccc; display: block; margin-top: 5px; }
     </style>
 </head>
 <body>
@@ -71,19 +72,16 @@
             const contenedor = document.getElementById('grid-destinos');
             
             destinos.forEach(destino => {
-                // Crear el elemento tarjeta
                 const card = document.createElement('div');
                 card.className = 'card';
                 card.style.backgroundImage = `url('${destino.imagen}')`;
                 card.onclick = function() { expandCard(this, destino) };
 
-                // Formatear los hitos/notas
                 let hitosHTML = '';
                 if(destino.hitos && destino.hitos.length > 0) {
                     hitosHTML = `<div class="notes">${destino.hitos.join(' • ')}</div>`;
                 }
 
-                // Inyectar el contenido principal (La Portada)
                 card.innerHTML = `
                     <div class="card-cover">
                         <h2>${destino.ciudad}</h2>
@@ -101,6 +99,13 @@
                                     <h4>Hora Local</h4>
                                     <p id="time-${destino.id}">Calculando...</p>
                                 </div>
+                                
+                                <div class="widget">
+                                    <h4>Clima Actual</h4>
+                                    <p id="clima-${destino.id}">Cargando...</p>
+                                    <small id="desc-clima-${destino.id}"></small>
+                                </div>
+
                                 <div class="widget">
                                     <h4>Moneda</h4>
                                     <p>${destino.moneda}</p>
@@ -114,58 +119,93 @@
             });
         }
 
-        // Función para expandir tarjeta y activar relojes
         let intervaloReloj;
+
+        // Función para expandir tarjeta y activar los datos en vivo
         function expandCard(card, destino) {
             if (card.classList.contains('expanded')) return;
             card.classList.add('expanded');
             document.body.style.overflow = 'hidden';
 
-            // Iniciar el reloj local para esta ciudad
+            // 1. Iniciar Reloj
             actualizarHoraLocal(destino.id, destino.timezone);
             intervaloReloj = setInterval(() => actualizarHoraLocal(destino.id, destino.timezone), 1000);
-        
-            // Consultar tipo de cambio (Solo si aún dice "Cargando...")
+
+            // 2. Consultar Clima
+            const elementoClima = document.getElementById(`clima-${destino.id}`);
+            if(elementoClima.innerText === "Cargando...") {
+                obtenerClima(destino.ciudad, destino.id);
+            }
+
+            // 3. Consultar Divisa
             const elementoDivisa = document.getElementById(`divisa-${destino.id}`);
             if(elementoDivisa.innerText === "Cargando...") {
                 obtenerTipoCambio(destino.moneda, destino.id);
             }
         }
 
-        // Función para cerrar la tarjeta expandida
+        // Cerrar tarjeta
         function closeCard(event, button) {
             event.stopPropagation(); 
             const card = button.closest('.card');
             card.classList.remove('expanded');
             document.body.style.overflow = 'auto';
             const slides = card.querySelector('.slides-container');
-            if (slides) slides.scrollLeft = 0;
-
-            // Detener el reloj para ahorrar memoria
+            slides.scrollLeft = 0;
             clearInterval(intervaloReloj);
         }
 
-        // Lógica de "Tiempo Real": Calcular hora exacta en el destino
+        // LÓGICA DE APIS Y TIEMPO REAL
+
+        // Función: Hora Local
         function actualizarHoraLocal(idElemento, zonaHoraria) {
             const elemento = document.getElementById(`time-${idElemento}`);
             if(elemento) {
                 const opciones = { timeZone: zonaHoraria, hour: '2-digit', minute: '2-digit', second: '2-digit' };
-                const horaExacta = new Intl.DateTimeFormat('es-ES', opciones).format(new Date());
+                const horaExacta = new Intl.DateTimeFormat('es-CL', opciones).format(new Date());
                 elemento.innerText = horaExacta;
             }
         }
 
-        // Función para consultar el tipo de cambio en tiempo real
-        async function obtenerTipoCambio(monedaDestino, idElemento) {
-            const elemento = document.getElementById(`divisa-${idElemento}`);
+        // Función: Clima (OpenWeatherMap)
+        async function obtenerClima(ciudadCruda, idElemento) {
+            const elementoClima = document.getElementById(`clima-${idElemento}`);
+            const elementoDesc = document.getElementById(`desc-clima-${idElemento}`);
+            
+            // Truco: Si la ciudad dice "Roma & Vaticano", buscamos solo "Roma"
+            const ciudad = ciudadCruda.split('&')[0].trim();
+            const apiKey = "ea94bc98ee482fed33c2d311bccabff0"; 
             
             try {
-                // Consultamos una API pública y gratuita de divisas (Base: moneda del destino)
+                const respuesta = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${ciudad}&units=metric&lang=es&appid=${apiKey}`);
+                if (!respuesta.ok) throw new Error('Ciudad no encontrada');
+                
+                const datos = await respuesta.json();
+                const temp = Math.round(datos.main.temp);
+                const descripcion = datos.weather[0].description;
+                
+                let icono = "🌡️";
+                if(descripcion.includes("lluvia") || descripcion.includes("llovizna")) icono = "🌧️";
+                else if(descripcion.includes("nubes") || descripcion.includes("nuboso") || descripcion.includes("niebla")) icono = "☁️";
+                else if(descripcion.includes("claro") || descripcion.includes("sol")) icono = "☀️";
+                else if(descripcion.includes("nieve")) icono = "❄️";
+
+                elementoClima.innerText = `${icono} ${temp}°C`;
+                elementoDesc.innerText = descripcion.charAt(0).toUpperCase() + descripcion.slice(1);
+            } catch (error) {
+                console.error("Error obteniendo clima:", error);
+                elementoClima.innerText = "--°C";
+                elementoDesc.innerText = "No disponible";
+            }
+        }
+
+        // Función: Tipo de Cambio (ExchangeRate-API)
+        async function obtenerTipoCambio(monedaDestino, idElemento) {
+            const elemento = document.getElementById(`divisa-${idElemento}`);
+            try {
                 const respuesta = await fetch(`https://open.er-api.com/v6/latest/${monedaDestino}`);
                 const datos = await respuesta.json();
-                
                 if (datos && datos.rates && datos.rates.CLP) {
-                    // Obtenemos el valor y lo redondeamos a 2 decimales
                     const valorCLP = datos.rates.CLP.toFixed(2);
                     elemento.innerText = `1 ${monedaDestino} = $${valorCLP} CLP`;
                 } else {
