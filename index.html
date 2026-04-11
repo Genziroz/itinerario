@@ -13,48 +13,14 @@
         
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; padding: 20px; max-width: 1200px; margin: 0 auto; }
         
-        /* DISEÑO DE TARJETA */
-        .card { 
-            background-color: var(--card-bg); 
-            border: 1px solid var(--border-color);
-            border-radius: 15px; 
-            min-height: 220px; /* Un poco flexible para acomodar múltiples fechas */
-            cursor: pointer; 
-            position: relative; 
-            overflow: hidden; 
-            transition: transform 0.2s, border-color 0.2s; 
-            box-shadow: 0 4px 6px rgba(0,0,0,0.3); 
-        }
-        .card:hover { 
-            transform: translateY(-5px); 
-            border-color: var(--accent); 
-        }
+        .card { background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 15px; min-height: 220px; cursor: pointer; position: relative; overflow: hidden; transition: transform 0.2s, border-color 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
+        .card:hover { transform: translateY(-5px); border-color: var(--accent); }
         
-        .card-cover { 
-            padding: 20px; 
-            height: 100%; 
-            box-sizing: border-box; 
-            display: flex; 
-            flex-direction: column; 
-            justify-content: center; 
-            align-items: center; 
-            text-align: center;
-        }
+        .card-cover { padding: 20px; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
         .card-cover h2 { margin: 0; color: var(--accent); font-size: 2em; }
         .card-cover p { color: #aaa; margin: 5px 0 15px 0; font-size: 1.1em; }
-        
-        /* Contenedor de las fechas en la portada */
-        .cover-dates {
-            color: #888;
-            font-size: 0.9em;
-            line-height: 1.5;
-            background: rgba(255, 255, 255, 0.03);
-            padding: 10px;
-            border-radius: 8px;
-            width: 80%;
-        }
+        .cover-dates { color: #888; font-size: 0.9em; line-height: 1.5; background: rgba(255, 255, 255, 0.03); padding: 10px; border-radius: 8px; width: 80%; }
 
-        /* ESTADO EXPANDIDO */
         .card.expanded { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 1000; display: flex; flex-direction: column; background-color: var(--bg-color); border: none; border-radius: 0; }
         .close-btn { position: absolute; top: 20px; right: 30px; background: rgba(255,255,255,0.1); color: white; border: 1px solid #444; font-size: 24px; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; z-index: 1001; display: none; }
         .card.expanded .close-btn { display: block; }
@@ -64,8 +30,15 @@
         .card.expanded .slides-container { display: flex; }
         .slide { min-width: 100vw; height: 100vh; scroll-snap-align: start; padding: 60px 10%; box-sizing: border-box; overflow-y: auto; display: flex; flex-direction: column; }
         
+        /* Nuevo estilo para la introducción */
+        .city-intro { font-size: 1.1em; line-height: 1.6; color: #ddd; margin-bottom: 20px; background: rgba(212, 175, 55, 0.05); padding: 20px; border-left: 4px solid var(--accent); border-radius: 0 10px 10px 0; }
+        
+        /* Nuevo estilo para curiosidades */
+        .curiosity-box { font-size: 1.3em; line-height: 1.6; color: #fff; text-align: center; margin: auto 0; font-style: italic; }
+        .curiosity-box::before { content: "💡"; display: block; font-size: 2em; margin-bottom: 10px; font-style: normal; }
+
         .stay-list { margin: 20px 0; background: #1a1a1a; padding: 15px; border-radius: 10px; border: 1px solid #333; }
-        .stay-item { border-bottom: 1px solid #333; padding: 10px 0; }
+        .stay-item { border-bottom: 1px solid #333; padding: 10px 0; display: flex; justify-content: space-between; align-items: center;}
         .stay-item:last-child { border: none; }
 
         .live-dashboard { display: flex; gap: 15px; margin-top: 20px; flex-wrap: wrap; }
@@ -73,19 +46,13 @@
         .widget h4 { color: var(--accent); margin-top: 0; margin-bottom: 5px; }
         .widget p { margin: 0; font-size: 1.2em; font-weight: bold; }
         
-        /* Mapa */
         .map-container { width: 100%; height: 400px; border-radius: 15px; margin-top: 20px; z-index: 1; border: 1px solid #333; }
-        
-        .wiki-content { font-size: 1.1em; line-height: 1.6; color: #ccc; }
-        .wiki-content img { float: left; margin-right: 20px; border-radius: 10px; max-width: 200px; border: 1px solid #444; }
-        
         .swipe-hint { position: absolute; bottom: 30px; right: 50px; color: #666; font-weight: bold; animation: pulse 2s infinite; display: none; }
         .card.expanded .swipe-hint { display: block; }
         @keyframes pulse { 0% { opacity: 0.5; transform: translateX(0); } 50% { opacity: 1; transform: translateX(10px); } 100% { opacity: 0.5; transform: translateX(0); } }
     </style>
 </head>
 <body>
-
     <header>
         <h1>Mi Itinerario Europa 26/27</h1>
     </header>
@@ -115,14 +82,10 @@
                 card.className = 'card';
                 card.onclick = function() { expandCard(this, destino) };
 
-                // Extraemos solo las fechas para mostrarlas en la portada
                 let fechasPortadaHTML = destino.estadias.map(e => `<span>${e.rango}</span>`).join('<br>');
-
-                // Crear lista detallada de estadías para la Slide 1
                 let estadiaHTML = destino.estadias.map(e => `
                     <div class="stay-item">
-                        <strong>📅 ${e.rango}</strong><br>
-                        <small style="color:#aaa;">${e.hitos.join(' • ') || 'Sin notas especiales'}</small>
+                        <div><strong>📅 ${e.rango}</strong><br><small style="color:#aaa;">${e.hitos.join(' • ') || 'Sin notas especiales'}</small></div>
                     </div>
                 `).join('');
 
@@ -130,17 +93,16 @@
                     <div class="card-cover">
                         <h2>${destino.ciudad}</h2>
                         <p>${destino.pais}</p>
-                        <div class="cover-dates">
-                            ${fechasPortadaHTML}
-                        </div>
+                        <div class="cover-dates">${fechasPortadaHTML}</div>
                     </div>
                     <button class="close-btn" onclick="closeCard(event, this)">×</button>
-                    
                     <div class="swipe-hint">Desliza ➡️</div>
 
                     <div class="slides-container">
                         <div class="slide">
                             <h2>${destino.ciudad}, ${destino.pais}</h2>
+                            <div class="city-intro">${destino.descripcion || "Descripción en construcción..."}</div>
+                            
                             <div class="stay-list">${estadiaHTML}</div>
                             
                             <div class="live-dashboard">
@@ -151,8 +113,8 @@
                         </div>
 
                         <div class="slide">
-                            <h3>Historia y Curiosidades</h3>
-                            <div class="wiki-content" id="wiki-${destino.id}">Cargando...</div>
+                            <h3>¿Sabías qué...?</h3>
+                            <div class="curiosity-box" id="curiosidad-${destino.id}">Cargando curiosidad...</div>
                         </div>
 
                         <div class="slide">
@@ -177,27 +139,24 @@
             obtenerClima(destino.ciudad, destino.id);
             obtenerTipoCambio(destino.moneda, destino.id);
             
-            const elementoWiki = document.getElementById(`wiki-${destino.id}`);
-            if(elementoWiki.innerText === "Cargando...") {
-                obtenerWikipedia(destino.ciudad, destino.id);
+            // MAGIA: Elegir curiosidad al azar
+            if(destino.curiosidades && destino.curiosidades.length > 0) {
+                const curiosidadAleatoria = destino.curiosidades[Math.floor(Math.random() * destino.curiosidades.length)];
+                document.getElementById(`curiosidad-${destino.id}`).innerText = `"${curiosidadAleatoria}"`;
+            } else {
+                document.getElementById(`curiosidad-${destino.id}`).innerText = "No hay curiosidades registradas aún.";
             }
 
             setTimeout(() => {
                 const mapId = `map-${destino.id}`;
                 if (!maps[mapId]) {
                     const map = L.map(mapId).setView([destino.lat, destino.lon], 13);
-                    
                     L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
                         attribution: '&copy; OpenStreetMap &copy; CARTO'
                     }).addTo(map);
-                    
-                    L.marker([destino.lat, destino.lon]).addTo(map)
-                        .bindPopup(`<b>${destino.ciudad}</b><br>${destino.pais}`)
-                        .openPopup();
+                    L.marker([destino.lat, destino.lon]).addTo(map).bindPopup(`<b>${destino.ciudad}</b>`).openPopup();
                     maps[mapId] = map;
-                } else {
-                    maps[mapId].invalidateSize();
-                }
+                } else { maps[mapId].invalidateSize(); }
             }, 300);
         }
 
@@ -207,12 +166,9 @@
             card.classList.remove('expanded');
             document.body.style.overflow = 'auto';
             clearInterval(intervaloReloj);
-            
-            const slides = card.querySelector('.slides-container');
-            slides.scrollLeft = 0;
+            card.querySelector('.slides-container').scrollLeft = 0;
         }
 
-        // --- FUNCIONES DE APIS ---
         async function obtenerClima(ciudad, id) {
             const apiKey = "ea94bc98ee482fed33c2d311bccabff0";
             try {
@@ -232,23 +188,9 @@
             } catch(e) { document.getElementById(`divisa-${id}`).innerText = "No disp."; }
         }
 
-        async function obtenerWikipedia(ciudad, id) {
-            try {
-                const res = await fetch(`https://es.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(ciudad)}`);
-                if (!res.ok) throw new Error();
-                const d = await res.json();
-                document.getElementById(`wiki-${id}`).innerHTML = `
-                    ${d.thumbnail ? `<img src="${d.thumbnail.source}">` : ''}
-                    <p>${d.extract}</p>
-                `;
-            } catch(e) { document.getElementById(`wiki-${id}`).innerText = "Información histórica no disponible en este momento."; }
-        }
-
         function actualizarHoraLocal(id, tz) {
             const el = document.getElementById(`time-${id}`);
-            if(el) {
-                el.innerText = new Intl.DateTimeFormat('es-CL', { timeZone: tz, hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(new Date());
-            }
+            if(el) el.innerText = new Intl.DateTimeFormat('es-CL', { timeZone: tz, hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(new Date());
         }
 
         cargarDestinos();
