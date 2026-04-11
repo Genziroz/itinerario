@@ -6,37 +6,71 @@
     <title>Dashboard Viaje Europa 26/27</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <style>
-        :root { --bg-color: #1a1a1a; --text-color: #f4f4f4; --card-bg: #2a2a2a; --accent: #d4af37; }
+        :root { --bg-color: #121212; --text-color: #f4f4f4; --card-bg: #1e1e1e; --accent: #d4af37; --border-color: #333; }
         body { margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: var(--bg-color); color: var(--text-color); overflow-x: hidden; }
         header { text-align: center; padding: 40px 20px; }
         h1 { color: var(--accent); margin-bottom: 5px; }
         
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; padding: 20px; max-width: 1200px; margin: 0 auto; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; padding: 20px; max-width: 1200px; margin: 0 auto; }
         
-        .card { background-color: var(--card-bg); border-radius: 15px; height: 250px; cursor: pointer; position: relative; overflow: hidden; transition: transform 0.3s; box-shadow: 0 10px 20px rgba(0,0,0,0.5); background-size: cover; background-position: center;}
-        .card-cover { padding: 20px; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; background: linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0.2)); }
-        .card-cover h2 { margin: 0; color: var(--accent); }
+        /* DISEÑO DE TARJETA SIN IMAGEN */
+        .card { 
+            background-color: var(--card-bg); 
+            border: 1px solid var(--border-color);
+            border-radius: 15px; 
+            height: 200px; /* Un poco más bajitas para que se vean más estilizadas */
+            cursor: pointer; 
+            position: relative; 
+            overflow: hidden; 
+            transition: transform 0.2s, border-color 0.2s; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3); 
+        }
+        .card:hover { 
+            transform: translateY(-5px); 
+            border-color: var(--accent); /* El borde se ilumina al pasar el mouse */
+        }
+        
+        .card-cover { 
+            padding: 20px; 
+            height: 100%; 
+            box-sizing: border-box; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; /* Centramos el texto verticalmente */
+            align-items: center; /* Centramos el texto horizontalmente */
+            text-align: center;
+        }
+        .card-cover h2 { margin: 0; color: var(--accent); font-size: 2em; }
+        .card-cover p { color: #aaa; margin-top: 5px; font-size: 1.1em; }
 
-        .card.expanded { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 1000; display: flex; flex-direction: column; background-color: var(--bg-color); }
-        .close-btn { position: absolute; top: 20px; right: 30px; background: rgba(255,255,255,0.2); color: white; border: none; font-size: 24px; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; z-index: 1001; display: none; }
+        /* ESTADO EXPANDIDO */
+        .card.expanded { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 1000; display: flex; flex-direction: column; background-color: var(--bg-color); border: none; border-radius: 0; }
+        .close-btn { position: absolute; top: 20px; right: 30px; background: rgba(255,255,255,0.1); color: white; border: 1px solid #444; font-size: 24px; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; z-index: 1001; display: none; }
         .card.expanded .close-btn { display: block; }
+        .close-btn:hover { background: rgba(255,255,255,0.2); }
 
         .slides-container { display: none; width: 100%; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; }
         .card.expanded .slides-container { display: flex; }
         .slide { min-width: 100vw; height: 100vh; scroll-snap-align: start; padding: 60px 10%; box-sizing: border-box; overflow-y: auto; display: flex; flex-direction: column; }
         
-        .stay-list { margin: 20px 0; background: rgba(255,255,255,0.05); padding: 15px; border-radius: 10px; }
-        .stay-item { border-bottom: 1px solid #444; padding: 10px 0; }
+        .stay-list { margin: 20px 0; background: #1a1a1a; padding: 15px; border-radius: 10px; border: 1px solid #333; }
+        .stay-item { border-bottom: 1px solid #333; padding: 10px 0; }
         .stay-item:last-child { border: none; }
 
         .live-dashboard { display: flex; gap: 15px; margin-top: 20px; flex-wrap: wrap; }
-        .widget { background: rgba(212, 175, 55, 0.1); padding: 15px; border-radius: 10px; flex: 1; text-align: center; min-width: 120px; }
+        .widget { background: #1a1a1a; border: 1px solid #333; padding: 15px; border-radius: 10px; flex: 1; text-align: center; min-width: 120px; }
+        .widget h4 { color: var(--accent); margin-top: 0; margin-bottom: 5px; }
+        .widget p { margin: 0; font-size: 1.2em; font-weight: bold; }
         
         /* Mapa */
-        .map-container { width: 100%; height: 400px; border-radius: 15px; margin-top: 20px; z-index: 1; }
+        .map-container { width: 100%; height: 400px; border-radius: 15px; margin-top: 20px; z-index: 1; border: 1px solid #333; }
         
-        .wiki-content { font-size: 1.1em; line-height: 1.6; }
-        .wiki-content img { float: left; margin-right: 20px; border-radius: 10px; max-width: 200px; }
+        .wiki-content { font-size: 1.1em; line-height: 1.6; color: #ccc; }
+        .wiki-content img { float: left; margin-right: 20px; border-radius: 10px; max-width: 200px; border: 1px solid #444; }
+        
+        .swipe-hint { position: absolute; bottom: 30px; right: 50px; color: #666; font-weight: bold; animation: pulse 2s infinite; display: none; }
+        .card.expanded .swipe-hint { display: block; }
+        @keyframes pulse { 0% { opacity: 0.5; transform: translateX(0); } 50% { opacity: 1; transform: translateX(10px); } 100% { opacity: 0.5; transform: translateX(0); } }
     </style>
 </head>
 <body>
@@ -68,14 +102,14 @@
             destinos.forEach(destino => {
                 const card = document.createElement('div');
                 card.className = 'card';
-                card.style.backgroundImage = `url('${destino.imagen}')`;
+                // Ya no cargamos la imagen de fondo
                 card.onclick = function() { expandCard(this, destino) };
 
                 // Crear lista de estadías para Slide 1
                 let estadiaHTML = destino.estadias.map(e => `
                     <div class="stay-item">
                         <strong>📅 ${e.rango}</strong><br>
-                        <small>${e.hitos.join(' • ') || 'Sin notas especiales'}</small>
+                        <small style="color:#aaa;">${e.hitos.join(' • ') || 'Sin notas especiales'}</small>
                     </div>
                 `).join('');
 
@@ -86,6 +120,8 @@
                     </div>
                     <button class="close-btn" onclick="closeCard(event, this)">×</button>
                     
+                    <div class="swipe-hint">Desliza ➡️</div>
+
                     <div class="slides-container">
                         <div class="slide">
                             <h2>${destino.ciudad}, ${destino.pais}</h2>
@@ -120,27 +156,34 @@
             card.classList.add('expanded');
             document.body.style.overflow = 'hidden';
 
-            // Reloj, Clima, Divisa, Wiki (Llamar a tus funciones anteriores)
+            // Ejecutar APIs
             actualizarHoraLocal(destino.id, destino.timezone);
             intervaloReloj = setInterval(() => actualizarHoraLocal(destino.id, destino.timezone), 1000);
             obtenerClima(destino.ciudad, destino.id);
             obtenerTipoCambio(destino.moneda, destino.id);
-            obtenerWikipedia(destino.ciudad, destino.id);
+            
+            const elementoWiki = document.getElementById(`wiki-${destino.id}`);
+            if(elementoWiki.innerText === "Cargando...") {
+                obtenerWikipedia(destino.ciudad, destino.id);
+            }
 
-            // INICIALIZAR MAPA (Solo si no existe)
+            // INICIALIZAR MAPA
             setTimeout(() => {
                 const mapId = `map-${destino.id}`;
                 if (!maps[mapId]) {
                     const map = L.map(mapId).setView([destino.lat, destino.lon], 13);
-                    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                        attribution: '&copy; OpenStreetMap'
+                    
+                    // Capa oscura para el mapa, que combina con nuestro diseño
+                    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+                        attribution: '&copy; OpenStreetMap &copy; CARTO'
                     }).addTo(map);
+                    
                     L.marker([destino.lat, destino.lon]).addTo(map)
                         .bindPopup(`<b>${destino.ciudad}</b><br>${destino.pais}`)
                         .openPopup();
                     maps[mapId] = map;
                 } else {
-                    maps[mapId].invalidateSize(); // Refrescar el tamaño si ya existía
+                    maps[mapId].invalidateSize();
                 }
             }, 300);
         }
@@ -151,37 +194,41 @@
             card.classList.remove('expanded');
             document.body.style.overflow = 'auto';
             clearInterval(intervaloReloj);
+            
+            const slides = card.querySelector('.slides-container');
+            slides.scrollLeft = 0;
         }
 
-        // --- MANTENER TUS FUNCIONES ANTERIORES AQUÍ (Copia las de Wikipedia, Clima, Divisa y Hora) ---
-        // (Por brevedad no las repito, pero pégalas debajo de esta línea)
-
+        // --- FUNCIONES DE APIS ---
         async function obtenerClima(ciudad, id) {
             const apiKey = "ea94bc98ee482fed33c2d311bccabff0";
             try {
                 const res = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${ciudad}&units=metric&lang=es&appid=${apiKey}`);
+                if (!res.ok) throw new Error();
                 const d = await res.json();
                 document.getElementById(`clima-${id}`).innerText = `${Math.round(d.main.temp)}°C - ${d.weather[0].description}`;
-            } catch(e) { document.getElementById(`clima-${id}`).innerText = "Error"; }
+            } catch(e) { document.getElementById(`clima-${id}`).innerText = "No disponible"; }
         }
 
         async function obtenerTipoCambio(moneda, id) {
             try {
                 const res = await fetch(`https://open.er-api.com/v6/latest/${moneda}`);
+                if (!res.ok) throw new Error();
                 const d = await res.json();
                 document.getElementById(`divisa-${id}`).innerText = `$${d.rates.CLP.toFixed(0)} CLP`;
-            } catch(e) { document.getElementById(`divisa-${id}`).innerText = "Error"; }
+            } catch(e) { document.getElementById(`divisa-${id}`).innerText = "No disp."; }
         }
 
         async function obtenerWikipedia(ciudad, id) {
             try {
                 const res = await fetch(`https://es.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(ciudad)}`);
+                if (!res.ok) throw new Error();
                 const d = await res.json();
                 document.getElementById(`wiki-${id}`).innerHTML = `
                     ${d.thumbnail ? `<img src="${d.thumbnail.source}">` : ''}
                     <p>${d.extract}</p>
                 `;
-            } catch(e) { document.getElementById(`wiki-${id}`).innerText = "No disponible"; }
+            } catch(e) { document.getElementById(`wiki-${id}`).innerText = "Información histórica no disponible en este momento."; }
         }
 
         function actualizarHoraLocal(id, tz) {

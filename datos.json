@@ -12,7 +12,7 @@
             { "rango": "19 Dic 2026", "hitos": ["Llegada 6:25 am"] },
             { "rango": "22 Dic 2026", "hitos": ["🎉 Cumpleaños de Sol"] },
             { "rango": "24 Dic - 27 Dic 2026", "hitos": ["Navidad"] },
-            { "rango": "21 Ene - 23 Ene 2027", "hitos": [] }
+            { "rango": "21 Ene - 23 Ene 2027", "hitos": ["Retorno a Londres"] }
         ]
     },
     {
@@ -64,7 +64,7 @@
         "lon": 12.4964,
         "imagen": "https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=800&q=80",
         "estadias": [
-            { "rango": "3 Ene 2027", "hitos": [] },
+            { "rango": "3 Ene 2027", "hitos": ["Llegada a Italia"] },
             { "rango": "5 Ene - 6 Ene 2027", "hitos": ["🎂 Cumple de Lia"] }
         ]
     }
