@@ -1,30 +1,40 @@
 [
     {
-        "id": "londres",
+        "id": "london",
         "ciudad": "Londres",
         "pais": "Inglaterra",
         "moneda": "GBP",
         "timezone": "Europe/London",
         "lat": 51.5074,
         "lon": -0.1278,
-        "imagen": "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=800&q=80",
         "estadias": [
             { "rango": "19 Dic 2026", "hitos": ["Llegada 6:25 am"] },
-            { "rango": "22 Dic 2026", "hitos": [" Cumpleaños de Sol"] },
-            { "rango": "24 Dic - 27 Dic 2026", "hitos": ["Navidad"] }
+            { "rango": "22 Dic 2026", "hitos": ["Cumple de Sol"] },
+            { "rango": "24 - 27 Dic 2026", "hitos": ["Navidad"] }
         ]
     },
     {
-        "id": "gales",
+        "id": "aberfan",
+        "ciudad": "Aberfan",
+        "pais": "Gales",
+        "moneda": "GBP",
+        "timezone": "Europe/London",
+        "lat": 51.6934,
+        "lon": -3.3486,
+        "estadias": [
+            { "rango": "20 Dic 2026", "hitos": [] }
+        ]
+    },
+    {
+        "id": "cardiff",
         "ciudad": "Cardiff",
         "pais": "Gales",
         "moneda": "GBP",
         "timezone": "Europe/London",
         "lat": 51.4816,
         "lon": -3.1791,
-        "imagen": "https://images.unsplash.com/photo-1605806616949-1e87b487bc2a?auto=format&fit=crop&w=800&q=80",
         "estadias": [
-            { "rango": "20 Dic - 21 Dic 2026", "hitos": ["Aberfan & Cardiff"] }
+            { "rango": "21 Dic 2026", "hitos": [] }
         ]
     },
     {
@@ -35,36 +45,346 @@
         "timezone": "Europe/London",
         "lat": 51.7520,
         "lon": -1.2577,
-        "imagen": "https://images.unsplash.com/photo-1603986161109-880ea97424f6?auto=format&fit=crop&w=800&q=80",
         "estadias": [
-            { "rango": "23 Dic 2026", "hitos": ["Tumba Tolkien"] }
+            { "rango": "23 Dic 2026", "hitos": ["Ruta de Tolkien"] }
         ]
     },
     {
-        "id": "edimburgo",
+        "id": "edinburgh",
         "ciudad": "Edimburgo",
         "pais": "Escocia",
         "moneda": "GBP",
         "timezone": "Europe/London",
         "lat": 55.9533,
         "lon": -3.1883,
-        "imagen": "https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&w=800&q=80",
         "estadias": [
-            { "rango": "28 Dic 2026 - 2 Ene 2027", "hitos": [" Torchlight", " Hogmanay"] }
+            { "rango": "28 Dic 2026 - 2 Ene 2027", "hitos": ["Torchlight", "Hogmanay"] }
         ]
     },
     {
-        "id": "roma",
+        "id": "rome",
         "ciudad": "Roma",
         "pais": "Italia",
         "moneda": "EUR",
         "timezone": "Europe/Rome",
         "lat": 41.9028,
         "lon": 12.4964,
-        "imagen": "https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=800&q=80",
         "estadias": [
             { "rango": "3 Ene 2027", "hitos": ["Cumple de Nane"] },
-            { "rango": "5 Ene - 6 Ene 2027", "hitos": [" Cumple de Lia"] }
+            { "rango": "5 - 6 Ene 2027", "hitos": ["Cumple de Lia"] }
+        ]
+    },
+    {
+        "id": "vatican-city",
+        "ciudad": "Ciudad del Vaticano",
+        "pais": "Vaticano",
+        "moneda": "EUR",
+        "timezone": "Europe/Vatican",
+        "lat": 41.9029,
+        "lon": 12.4534,
+        "estadias": [
+            { "rango": "4 Ene 2027", "hitos": [] }
+        ]
+    },
+    {
+        "id": "dublin",
+        "ciudad": "Dublín",
+        "pais": "Irlanda",
+        "moneda": "EUR",
+        "timezone": "Europe/Dublin",
+        "lat": 53.3498,
+        "lon": -6.2603,
+        "estadias": [
+            { "rango": "7 - 9 Ene 2027", "hitos": ["Guinness", "Lia Vuelve a Chile (9 Ene)"] }
+        ]
+    },
+    {
+        "id": "galway",
+        "ciudad": "Galway",
+        "pais": "Irlanda",
+        "moneda": "EUR",
+        "timezone": "Europe/Dublin",
+        "lat": 53.2707,
+        "lon": -9.0568,
+        "estadias": [
+            { "rango": "10 - 11 Ene 2027", "hitos": ["Cliff de Moher (11 Ene)"] }
+        ]
+    },
+    {
+        "id": "derry",
+        "ciudad": "Derry",
+        "pais": "Irlanda del Norte",
+        "moneda": "GBP",
+        "timezone": "Europe/London",
+        "lat": 54.9966,
+        "lon": -7.3086,
+        "estadias": [
+            { "rango": "12 Ene 2027", "hitos": ["Giant's Causeway"] }
+        ]
+    },
+    {
+        "id": "belfast",
+        "ciudad": "Belfast",
+        "pais": "Irlanda del Norte",
+        "moneda": "GBP",
+        "timezone": "Europe/London",
+        "lat": 54.5973,
+        "lon": -5.9301,
+        "estadias": [
+            { "rango": "13 Ene 2027", "hitos": [] }
+        ]
+    },
+    {
+        "id": "douglas",
+        "ciudad": "Douglas",
+        "pais": "Isla de Man",
+        "moneda": "GBP",
+        "timezone": "Europe/Isle_of_Man",
+        "lat": 54.1490,
+        "lon": -4.4818,
+        "estadias": [
+            { "rango": "14 - 15 Ene 2027", "hitos": [] }
+        ]
+    },
+    {
+        "id": "liverpool",
+        "ciudad": "Liverpool",
+        "pais": "Inglaterra",
+        "moneda": "GBP",
+        "timezone": "Europe/London",
+        "lat": 53.4084,
+        "lon": -2.9916,
+        "estadias": [
+            { "rango": "16 - 17 Ene 2027", "hitos": [] }
+        ]
+    },
+    {
+        "id": "manchester",
+        "ciudad": "Manchester",
+        "pais": "Inglaterra",
+        "moneda": "GBP",
+        "timezone": "Europe/London",
+        "lat": 53.4808,
+        "lon": -2.2426,
+        "estadias": [
+            { "rango": "18 - 19 Ene 2027", "hitos": [] }
+        ]
+    },
+    {
+        "id": "bradford",
+        "ciudad": "Bradford",
+        "pais": "Inglaterra",
+        "moneda": "GBP",
+        "timezone": "Europe/London",
+        "lat": 53.7950,
+        "lon": -1.7594,
+        "estadias": [
+            { "rango": "20 Ene 2027", "hitos": ["Bronte"] }
+        ]
+    },
+    {
+        "id": "prague",
+        "ciudad": "Praga",
+        "pais": "República Checa",
+        "moneda": "CZK",
+        "timezone": "Europe/Prague",
+        "lat": 50.0755,
+        "lon": 14.4378,
+        "estadias": [
+            { "rango": "24 - 25 Ene 2027", "hitos": [] }
+        ]
+    },
+    {
+        "id": "vienna",
+        "ciudad": "Viena",
+        "pais": "Austria",
+        "moneda": "EUR",
+        "timezone": "Europe/Vienna",
+        "lat": 48.2082,
+        "lon": 16.3738,
+        "estadias": [
+            { "rango": "26 - 28 Ene 2027", "hitos": [] }
+        ]
+    },
+    {
+        "id": "budapest",
+        "ciudad": "Budapest",
+        "pais": "Hungría",
+        "moneda": "HUF",
+        "timezone": "Europe/Budapest",
+        "lat": 47.4979,
+        "lon": 19.0402,
+        "estadias": [
+            { "rango": "29 Ene - 1 Feb 2027", "hitos": [] }
+        ]
+    },
+    {
+        "id": "zagreb",
+        "ciudad": "Zagreb",
+        "pais": "Croacia",
+        "moneda": "EUR",
+        "timezone": "Europe/Zagreb",
+        "lat": 45.8150,
+        "lon": 15.9819,
+        "estadias": [
+            { "rango": "2 - 3 Feb 2027", "hitos": [] }
+        ]
+    },
+    {
+        "id": "dubrovnik",
+        "ciudad": "Dubrovnik",
+        "pais": "Croacia",
+        "moneda": "EUR",
+        "timezone": "Europe/Zagreb",
+        "lat": 42.6507,
+        "lon": 18.0944,
+        "estadias": [
+            { "rango": "4 Feb 2027", "hitos": [] }
+        ]
+    },
+    {
+        "id": "sarajevo",
+        "ciudad": "Sarajevo",
+        "pais": "Bosnia y Herzegovina",
+        "moneda": "BAM",
+        "timezone": "Europe/Sarajevo",
+        "lat": 43.8563,
+        "lon": 18.4131,
+        "estadias": [
+            { "rango": "5 - 6 Feb 2027", "hitos": [] }
+        ]
+    },
+    {
+        "id": "mostar",
+        "ciudad": "Mostar",
+        "pais": "Bosnia y Herzegovina",
+        "moneda": "BAM",
+        "timezone": "Europe/Sarajevo",
+        "lat": 43.3430,
+        "lon": 17.8079,
+        "estadias": [
+            { "rango": "7 Feb 2027", "hitos": [] }
+        ]
+    },
+    {
+        "id": "kotor",
+        "ciudad": "Kotor",
+        "pais": "Montenegro",
+        "moneda": "EUR",
+        "timezone": "Europe/Podgorica",
+        "lat": 42.4247,
+        "lon": 18.7712,
+        "estadias": [
+            { "rango": "8 - 9 Feb 2027", "hitos": [] }
+        ]
+    },
+    {
+        "id": "podgorica",
+        "ciudad": "Podgorica",
+        "pais": "Montenegro",
+        "moneda": "EUR",
+        "timezone": "Europe/Podgorica",
+        "lat": 42.4411,
+        "lon": 19.2636,
+        "estadias": [
+            { "rango": "10 Feb 2027", "hitos": [] }
+        ]
+    },
+    {
+        "id": "tirana",
+        "ciudad": "Tirana",
+        "pais": "Albania",
+        "moneda": "ALL",
+        "timezone": "Europe/Tirane",
+        "lat": 41.3275,
+        "lon": 19.8187,
+        "estadias": [
+            { "rango": "11 - 13 Feb 2027", "hitos": [] }
+        ]
+    },
+    {
+        "id": "skopje",
+        "ciudad": "Skopje",
+        "pais": "Macedonia del Norte",
+        "moneda": "MKD",
+        "timezone": "Europe/Skopje",
+        "lat": 42.0016,
+        "lon": 21.4328,
+        "estadias": [
+            { "rango": "14 - 15 Feb 2027", "hitos": [] }
+        ]
+    },
+    {
+        "id": "pristina",
+        "ciudad": "Pristina",
+        "pais": "Kosovo",
+        "moneda": "EUR",
+        "timezone": "Europe/Belgrade",
+        "lat": 42.6629,
+        "lon": 21.1655,
+        "estadias": [
+            { "rango": "16 - 17 Feb 2027", "hitos": [] }
+        ]
+    },
+    {
+        "id": "sofia",
+        "ciudad": "Sofía",
+        "pais": "Bulgaria",
+        "moneda": "BGN",
+        "timezone": "Europe/Sofia",
+        "lat": 42.6977,
+        "lon": 23.3219,
+        "estadias": [
+            { "rango": "18 - 19 Feb 2027", "hitos": [] }
+        ]
+    },
+    {
+        "id": "athens",
+        "ciudad": "Atenas",
+        "pais": "Grecia",
+        "moneda": "EUR",
+        "timezone": "Europe/Athens",
+        "lat": 37.9838,
+        "lon": 23.7275,
+        "estadias": [
+            { "rango": "20 - 23 Feb 2027", "hitos": [] }
+        ]
+    },
+    {
+        "id": "barcelona",
+        "ciudad": "Barcelona",
+        "pais": "España",
+        "moneda": "EUR",
+        "timezone": "Europe/Madrid",
+        "lat": 41.3851,
+        "lon": 2.1734,
+        "estadias": [
+            { "rango": "24 Feb 2027", "hitos": [] },
+            { "rango": "26 Feb 2027", "hitos": [] }
+        ]
+    },
+    {
+        "id": "andorra",
+        "ciudad": "Andorra la Vella",
+        "pais": "Andorra",
+        "moneda": "EUR",
+        "timezone": "Europe/Andorra",
+        "lat": 42.5063,
+        "lon": 1.5218,
+        "estadias": [
+            { "rango": "25 Feb 2027", "hitos": [] }
+        ]
+    },
+    {
+        "id": "madrid",
+        "ciudad": "Madrid",
+        "pais": "España",
+        "moneda": "EUR",
+        "timezone": "Europe/Madrid",
+        "lat": 40.4168,
+        "lon": -3.7038,
+        "estadias": [
+            { "rango": "27 Feb 2027", "hitos": [] }
         ]
     }
 ]
